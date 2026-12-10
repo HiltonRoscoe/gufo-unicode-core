@@ -1,0 +1,710 @@
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for the constructs axiomatized in this module.
+# The spine imports gUFO and markup and declares no domain class.
+# This module imports the spine. It does not import another specification.
+#
+# T1. grove, xdm, xpath-functions, and serialization do not occur in
+# chapters 2 and 3. They are not imported and their classes are not declared.
+#
+# Normalization forms. The core defines the same four forms as UAX #15.
+# Section 3.2.11 cites "Version 18.0 of UAX #15". gufo-uax15-norm models
+# "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0". The strings differ, so
+# the row is T2: citation in ontology/references.ttl, and
+# unicode:NormalizationForm markup:alignsWith uax15:NormalizationForm
+# in ontology/alignment.ttl. Not a subclass. Not an import.
+#
+# UAX #9, UAX #29, UAX #31, and UAX #41 are the same T2 shape. Their
+# algorithms are not restated here.
+#
+# The other annexes named in section 3.2.11, the Unicode Character Database,
+# and ISO/IEC 10646 have no ontology for this pin, or no single dated edition
+# in the pin. T4 individuals of markup:ReferencedPublication. Not imports.
+# markup:amends is not used: no corrigendum after Version 18.0.0 is pinned.
+#
+# RFC 3629 is not named in chapters 2 or 3. It is not cited.
+# Chapters of the Unicode Standard other than 2 and 3 are not leaves of this claim.
+
+<https://hiltonroscoe.com/ns/gufo/unicode#character-model> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/unicode#> ;
+    dc:title "gUFO-Unicode Core character model"@en ;
+    rdfs:comment "Phase 1. Chapters 2 and 3 of The Unicode Standard, Version 18.0.0. Original wording. No specification text is copied."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Datatypes for the codespace and the ranges named in chapters 2 and 3
+# ---------------------------------------------------------------------------
+
+unicode:codespaceInteger a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [ xsd:minInclusive "0"^^xsd:integer ]
+            [ xsd:maxInclusive "1114111"^^xsd:integer ]
+        )
+    ] .
+
+unicode:controlInteger a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:unionOf (
+            [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+              owl:withRestrictions (
+                  [ xsd:minInclusive "0"^^xsd:integer ]
+                  [ xsd:maxInclusive "31"^^xsd:integer ]
+              ) ]
+            [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+              owl:withRestrictions (
+                  [ xsd:minInclusive "127"^^xsd:integer ]
+                  [ xsd:maxInclusive "159"^^xsd:integer ]
+              ) ]
+        )
+    ] .
+
+unicode:highSurrogateInteger a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [ xsd:minInclusive "55296"^^xsd:integer ]
+            [ xsd:maxInclusive "56319"^^xsd:integer ]
+        )
+    ] .
+
+unicode:lowSurrogateInteger a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [ xsd:minInclusive "56320"^^xsd:integer ]
+            [ xsd:maxInclusive "57343"^^xsd:integer ]
+        )
+    ] .
+
+unicode:privateUseInteger a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:unionOf (
+            [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+              owl:withRestrictions (
+                  [ xsd:minInclusive "57344"^^xsd:integer ]
+                  [ xsd:maxInclusive "63743"^^xsd:integer ]
+              ) ]
+            [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+              owl:withRestrictions (
+                  [ xsd:minInclusive "983040"^^xsd:integer ]
+                  [ xsd:maxInclusive "1048573"^^xsd:integer ]
+              ) ]
+            [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+              owl:withRestrictions (
+                  [ xsd:minInclusive "1048576"^^xsd:integer ]
+                  [ xsd:maxInclusive "1114109"^^xsd:integer ]
+              ) ]
+        )
+    ] .
+
+unicode:planeIndex a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [ xsd:minInclusive "0"^^xsd:integer ]
+            [ xsd:maxInclusive "16"^^xsd:integer ]
+        )
+    ] .
+
+unicode:codeUnitWidth a rdfs:Datatype ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:oneOf ( "8"^^xsd:integer "16"^^xsd:integer "32"^^xsd:integer )
+    ] .
+
+# ---------------------------------------------------------------------------
+# Code points, characters, and the seven types
+# ---------------------------------------------------------------------------
+
+unicode:codePointValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "code point value"@en ;
+    rdfs:comment "The integer of a code point. The codespace is 0 through 1114111."@en ;
+    rdfs:domain unicode:CodePoint ;
+    rdfs:range unicode:codespaceInteger .
+
+unicode:CodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:codePointValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange unicode:codespaceInteger
+    ] ;
+    rdfs:label "code point"@en ;
+    rdfs:comment "Any integer in the Unicode codespace. A code point is not an abstract character and not an encoded character."@en ;
+    cov:clauseNumber "2.4" , "3.4" , "D10" ;
+    owl:disjointUnionOf (
+        unicode:GraphicCodePoint
+        unicode:FormatCodePoint
+        unicode:ControlCodePoint
+        unicode:PrivateUseCodePoint
+        unicode:SurrogateCodePoint
+        unicode:NoncharacterCodePoint
+        unicode:ReservedCodePoint
+    ) .
+
+unicode:GraphicCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "graphic code point"@en ;
+    rdfs:comment "A code point assigned to an abstract character that has a graphic identity. It is not a glyph."@en ;
+    cov:clauseNumber "D10a" .
+
+unicode:FormatCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "format code point"@en ;
+    rdfs:comment "A code point assigned to a format control."@en ;
+    cov:clauseNumber "D10a" .
+
+unicode:ControlCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:codePointValue ;
+        owl:allValuesFrom unicode:controlInteger
+    ] ;
+    rdfs:label "control code point"@en ;
+    rdfs:comment "A code point in U+0000..U+001F or U+007F..U+009F. Section 23.1 is not part of this pin."@en ;
+    cov:clauseNumber "2.13.5" .
+
+unicode:PrivateUseCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:codePointValue ;
+        owl:allValuesFrom unicode:privateUseInteger
+    ] ;
+    rdfs:label "private-use code point"@en ;
+    rdfs:comment "A code point in U+E000..U+F8FF, U+F0000..U+FFFFD, or U+100000..U+10FFFD. The noncharacters inside the BMP private-use block are not private-use code points."@en ;
+    cov:clauseNumber "2.8" .
+
+unicode:SurrogateCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "surrogate code point"@en ;
+    rdfs:comment "A code point used as a UTF-16 code unit. It is not assigned to an abstract character."@en ;
+    cov:clauseNumber "3.8" ;
+    owl:disjointUnionOf (
+        unicode:HighSurrogateCodePoint
+        unicode:LowSurrogateCodePoint
+    ) ;
+    owl:disjointWith unicode:UnicodeScalarValue .
+
+unicode:HighSurrogateCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:SurrogateCodePoint , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:codePointValue ;
+        owl:allValuesFrom unicode:highSurrogateInteger
+    ] ;
+    rdfs:label "high-surrogate code point"@en ;
+    rdfs:comment "A code point in U+D800..U+DBFF."@en ;
+    cov:clauseNumber "3.8" .
+
+unicode:LowSurrogateCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:SurrogateCodePoint , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:codePointValue ;
+        owl:allValuesFrom unicode:lowSurrogateInteger
+    ] ;
+    rdfs:label "low-surrogate code point"@en ;
+    rdfs:comment "A code point in U+DC00..U+DFFF."@en ;
+    cov:clauseNumber "3.8" .
+
+unicode:NoncharacterCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "noncharacter code point"@en ;
+    rdfs:comment "One of the 66 code points that are permanently not assigned to an abstract character: U+FDD0..U+FDEF, and U+FFFE and U+FFFF on each of the 17 planes. The closed set is in the A-box."@en ;
+    cov:clauseNumber "2.13.1" .
+
+unicode:ReservedCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "reserved code point"@en ;
+    rdfs:comment "A code point with no abstract character in Version 18.0.0. A later version may assign it."@en ;
+    cov:clauseNumber "D10a" .
+
+unicode:AssignedCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "assigned code point"@en ;
+    rdfs:comment "A graphic, format, control, or private-use code point. Only those four are assigned to abstract characters in this version. Surrogates, noncharacters, and reserved code points are not."@en ;
+    cov:clauseNumber "2.8.3" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf (
+            unicode:GraphicCodePoint
+            unicode:FormatCodePoint
+            unicode:ControlCodePoint
+            unicode:PrivateUseCodePoint
+        )
+    ] .
+
+unicode:UnicodeScalarValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CodePoint , gufo:AbstractIndividual ;
+    rdfs:label "Unicode scalar value"@en ;
+    rdfs:comment "A code point that is not a surrogate. The seven code-point types partition the codespace, so a scalar value is any of the six types other than a surrogate."@en ;
+    cov:clauseNumber "D76" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf (
+            unicode:GraphicCodePoint
+            unicode:FormatCodePoint
+            unicode:ControlCodePoint
+            unicode:PrivateUseCodePoint
+            unicode:NoncharacterCodePoint
+            unicode:ReservedCodePoint
+        )
+    ] .
+
+unicode:AbstractCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "abstract character"@en ;
+    rdfs:comment "A unit of textual information. It has no concrete form and it is not a glyph. One abstract character may be encoded at more than one code point."@en ;
+    cov:clauseNumber "D7" ;
+    owl:disjointWith unicode:CodePoint , unicode:EncodedCharacter .
+
+unicode:encodes a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "encodes"@en ;
+    rdfs:comment "Links an encoded character to the one abstract character it encodes. The property is not inverse-functional."@en ;
+    rdfs:domain unicode:EncodedCharacter ;
+    rdfs:range unicode:AbstractCharacter .
+
+unicode:assignedCodePoint a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "assigned code point"@en ;
+    rdfs:comment "Links an encoded character to the one code point assigned to it. A surrogate, a noncharacter, or a reserved code point is not an assigned code point."@en ;
+    rdfs:domain unicode:EncodedCharacter ;
+    rdfs:range unicode:AssignedCodePoint .
+
+unicode:EncodedCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:encodes ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:AbstractCharacter
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:assignedCodePoint ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:AssignedCodePoint
+    ] ;
+    rdfs:label "encoded character"@en ;
+    rdfs:comment "The association of one abstract character with one assigned code point. It is not itself the abstract character or the code point."@en ;
+    cov:clauseNumber "D11" ;
+    owl:disjointWith unicode:CodePoint .
+
+unicode:CompatibilityCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "compatibility character"@en ;
+    rdfs:comment "An encoded character kept so that text from another standard can round-trip, including a compatibility variant and a character that has a compatibility decomposition. The decomposition pairs are the character database and are not listed."@en ;
+    cov:clauseNumber "2.3" .
+
+unicode:CombiningCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "combining character"@en ;
+    rdfs:comment "An encoded character that combines with a base. A variation selector is a combining character."@en ;
+    cov:clauseNumber "2.11" .
+
+unicode:VariationSelector a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CombiningCharacter , gufo:AbstractIndividual ;
+    rdfs:label "variation selector"@en ;
+    rdfs:comment "A combining character that selects a variant of a variation base. Which code points are selectors is the character database, so the selectors are not listed."@en ;
+    cov:clauseNumber "D57a" .
+
+unicode:Starter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "starter"@en ;
+    rdfs:comment "An encoded character whose combining class is zero. The combining-class table is the character database, so starters are not listed."@en ;
+    cov:clauseNumber "3.11.4" .
+
+unicode:Block a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "block"@en ;
+    rdfs:comment "A named range of code points. The names and bounds are Blocks.txt in the character database. Allocation areas are not a normative class. The blocks are not listed."@en ;
+    cov:clauseNumber "D10b" .
+
+unicode:blockName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "block name"@en ;
+    rdfs:domain unicode:Block ;
+    rdfs:range xsd:string .
+
+# ---------------------------------------------------------------------------
+# Planes
+# ---------------------------------------------------------------------------
+
+unicode:planeNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "plane number"@en ;
+    rdfs:domain unicode:Plane ;
+    rdfs:range unicode:planeIndex .
+
+unicode:belongsToPlane a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "belongs to plane"@en ;
+    rdfs:domain unicode:CodePoint ;
+    rdfs:range unicode:Plane .
+
+unicode:Plane a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:planeNumber ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange unicode:planeIndex
+    ] ;
+    rdfs:label "plane"@en ;
+    rdfs:comment "One of the 17 planes, numbered 0 through 16. Each plane holds 65536 code points. The last two code points of every plane are noncharacters. Dividing a code point value by 65536 is arithmetic and is not a class axiom; examples state the plane directly."@en ;
+    cov:clauseNumber "2.8.1" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            unicode:plane0 unicode:plane1 unicode:plane2 unicode:plane3 unicode:plane4
+            unicode:plane5 unicode:plane6 unicode:plane7 unicode:plane8 unicode:plane9
+            unicode:plane10 unicode:plane11 unicode:plane12 unicode:plane13
+            unicode:plane14 unicode:plane15 unicode:plane16
+        )
+    ] .
+
+# ---------------------------------------------------------------------------
+# Encoding forms, schemes, and strings
+# ---------------------------------------------------------------------------
+
+unicode:codeUnitBits a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "code unit width in bits"@en ;
+    rdfs:domain unicode:EncodingForm ;
+    rdfs:range unicode:codeUnitWidth .
+
+unicode:EncodingForm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:codeUnitBits ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange unicode:codeUnitWidth
+    ] ;
+    rdfs:label "encoding form"@en ;
+    rdfs:comment "One of the three encoding forms. An encoding scheme is not an encoding form. The bit-pattern tables are not restated."@en ;
+    cov:clauseNumber "2.5" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( unicode:utf8Form unicode:utf16Form unicode:utf32Form )
+    ] ;
+    owl:disjointWith unicode:EncodingScheme .
+
+unicode:unitBits a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "code unit width"@en ;
+    rdfs:domain unicode:CodeUnit ;
+    rdfs:range unicode:codeUnitWidth .
+
+unicode:CodeUnit a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:unitBits ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange unicode:codeUnitWidth
+    ] ;
+    rdfs:label "code unit"@en ;
+    rdfs:comment "The smallest bit combination of an encoding form. The width is 8, 16, or 32 bits."@en ;
+    cov:clauseNumber "D77" .
+
+unicode:UnicodeString a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Unicode string"@en ;
+    rdfs:comment "A sequence of code units. The sequence is not required to be well-formed, and an isolated surrogate may occur. The sequence is not a subclass of an encoding form. OWL 2 DL cannot state the order of the units."@en ;
+    cov:clauseNumber "2.7" ;
+    owl:disjointWith unicode:EncodingForm .
+
+unicode:serializes a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "serializes"@en ;
+    rdfs:comment "Links an encoding scheme to the one encoding form whose code units it writes as bytes."@en ;
+    rdfs:domain unicode:EncodingScheme ;
+    rdfs:range unicode:EncodingForm .
+
+unicode:fixedByteOrder a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "fixed byte order"@en ;
+    rdfs:domain unicode:FixedEndianScheme ;
+    rdfs:range unicode:Endianness .
+
+unicode:defaultByteOrder a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "default byte order"@en ;
+    rdfs:comment "The byte order used when a byte order mark is absent and no higher-level protocol states an order."@en ;
+    rdfs:domain unicode:UnmarkedEndianScheme ;
+    rdfs:range unicode:Endianness .
+
+unicode:initialUFEFFIsContent a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "initial U+FEFF is content"@en ;
+    rdfs:comment "True when an initial U+FEFF byte sequence is ZERO WIDTH NO-BREAK SPACE and is part of the text. False when that initial sequence is a byte order mark and is not part of the text."@en ;
+    rdfs:range xsd:boolean .
+
+unicode:Endianness a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "endianness"@en ;
+    rdfs:comment "Big-endian or little-endian byte order."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( unicode:bigEndian unicode:littleEndian )
+    ] .
+
+unicode:EncodingScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:serializes ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:EncodingForm
+    ] ;
+    rdfs:label "encoding scheme"@en ;
+    rdfs:comment "One of the seven ways a form is written as bytes. A scheme is not a form."@en ;
+    cov:clauseNumber "D94" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            unicode:utf8Scheme
+            unicode:utf16beScheme unicode:utf16leScheme unicode:utf16Scheme
+            unicode:utf32beScheme unicode:utf32leScheme unicode:utf32Scheme
+        )
+    ] .
+
+unicode:FixedEndianScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:fixedByteOrder ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:Endianness
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:initialUFEFFIsContent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:boolean
+    ] ;
+    rdfs:label "fixed-endian encoding scheme"@en ;
+    rdfs:comment "UTF-16BE, UTF-16LE, UTF-32BE, or UTF-32LE. The byte order is fixed. An initial U+FEFF is ZERO WIDTH NO-BREAK SPACE and is part of the text."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            unicode:utf16beScheme unicode:utf16leScheme
+            unicode:utf32beScheme unicode:utf32leScheme
+        )
+    ] .
+
+unicode:UnmarkedEndianScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:defaultByteOrder ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:Endianness
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:initialUFEFFIsContent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:boolean
+    ] ;
+    rdfs:label "unmarked wide encoding scheme"@en ;
+    rdfs:comment "The UTF-16 or UTF-32 scheme. A byte order mark distinguishes the byte order and is not content. With no byte order mark and no higher-level protocol, the order is big-endian."@en ;
+    owl:disjointWith unicode:FixedEndianScheme ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( unicode:utf16Scheme unicode:utf32Scheme )
+    ] .
+
+# ---------------------------------------------------------------------------
+# Combining sequences and variation sequences
+# ---------------------------------------------------------------------------
+
+unicode:hasBase a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has base"@en ;
+    rdfs:domain unicode:CombiningCharacterSequence ;
+    rdfs:range unicode:EncodedCharacter .
+
+unicode:hasCombiningCharacter a owl:ObjectProperty ;
+    rdfs:label "has combining character"@en ;
+    rdfs:domain unicode:CombiningCharacterSequence ;
+    rdfs:range unicode:CombiningCharacter .
+
+unicode:CombiningCharacterSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:hasBase ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:EncodedCharacter
+    ] ;
+    rdfs:label "combining character sequence"@en ;
+    rdfs:comment "One base encoded character and zero or more combining characters. OWL 2 DL cannot state the order of the marks. The canonical order is recorded on that leaf."@en ;
+    cov:clauseNumber "2.11.1" , "3.6.1" .
+
+unicode:hasVariationBase a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has variation base"@en ;
+    rdfs:comment "The first character of a variation sequence. A variation base is not the same notion as the base of a combining character sequence. Which characters may be bases is fixed by normalization properties in the character database, and those properties are not restated."@en ;
+    rdfs:domain unicode:VariationSequence ;
+    rdfs:range unicode:EncodedCharacter .
+
+unicode:hasVariationSelector a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has variation selector"@en ;
+    rdfs:domain unicode:VariationSequence ;
+    rdfs:range unicode:VariationSelector .
+
+unicode:VariationSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:hasVariationBase ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:EncodedCharacter
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:hasVariationSelector ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:VariationSelector
+    ] ;
+    rdfs:label "variation sequence"@en ;
+    rdfs:comment "A variation base followed by one variation selector. A variation selector is a combining character, so the sequence is a combining character sequence or a subsequence of one. It is not a subclass of combining character sequence, because the second case is only a subsequence."@en ;
+    cov:clauseNumber "D57c" ;
+    owl:disjointWith unicode:CombiningCharacterSequence .
+
+# ---------------------------------------------------------------------------
+# Normalization
+# ---------------------------------------------------------------------------
+
+unicode:NormalizationForm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "normalization form"@en ;
+    rdfs:comment "One of the four normalization forms. There is no fifth form. The decomposition and composition algorithms read the character database and are not class axioms. The class aligns with the UAX #15 class and does not import that ontology."@en ;
+    cov:clauseNumber "3.11.7" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( unicode:nfd unicode:nfc unicode:nfkd unicode:nfkc )
+    ] .
+
+unicode:DecompositionKind a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "decomposition kind"@en ;
+    rdfs:comment "Canonical decomposition or compatibility decomposition. The mapping pairs are the character database and are not listed."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( unicode:canonicalDecomposition unicode:compatibilityDecomposition )
+    ] .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+unicode:hasStatus a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has status"@en ;
+    rdfs:domain unicode:CharacterProperty ;
+    rdfs:range unicode:PropertyStatus .
+
+unicode:CharacterProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:hasStatus ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass unicode:PropertyStatus
+    ] ;
+    rdfs:label "character property"@en ;
+    rdfs:comment "A property of characters. The catalog, aliases, and value assignments are the character database and UAX #44. This module does not list them."@en ;
+    cov:clauseNumber "3.5" .
+
+unicode:PropertyStatus a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "property status"@en ;
+    rdfs:comment "The status of a character property: normative, informative, contributory, or provisional."@en ;
+    cov:clauseNumber "3.5.5" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            unicode:normativeStatus
+            unicode:informativeStatus
+            unicode:contributoryStatus
+            unicode:provisionalStatus
+        )
+    ] .
+
+unicode:OverridableProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf unicode:CharacterProperty , gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty unicode:hasStatus ;
+        owl:hasValue unicode:normativeStatus
+    ] ;
+    rdfs:label "overridable property"@en ;
+    rdfs:comment "A normative property whose values a conformant higher-level protocol may override. Not every normative property is overridable."@en ;
+    cov:clauseNumber "D34" .
+
+# ---------------------------------------------------------------------------
+# Design principles, conformance, publication
+# ---------------------------------------------------------------------------
+
+unicode:DesignPrinciple a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "design principle"@en ;
+    rdfs:comment "One of the ten design principles in section 2.2."@en ;
+    cov:clauseNumber "2.2" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            unicode:universality unicode:efficiency unicode:charactersNotGlyphs
+            unicode:semanticsPrinciple unicode:plainText unicode:logicalOrder
+            unicode:unification unicode:dynamicComposition unicode:stability
+            unicode:convertibility
+        )
+    ] .
+
+unicode:ConformanceClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint , gufo:AbstractIndividual ;
+    rdfs:label "conformance clause"@en ;
+    rdfs:comment "One of the clauses C1 through C20. The clause is the constraint. Algorithms those clauses point at are not copied into this module."@en ;
+    cov:clauseNumber "3.2" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            unicode:c1 unicode:c2 unicode:c3 unicode:c4 unicode:c5
+            unicode:c6 unicode:c7 unicode:c8 unicode:c9 unicode:c10
+            unicode:c11 unicode:c12 unicode:c13 unicode:c14 unicode:c15
+            unicode:c16 unicode:c17 unicode:c18 unicode:c19 unicode:c20
+        )
+    ] .
+
+unicode:IllFormedSequence a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation , gufo:Situation ;
+    rdfs:label "ill-formed sequence"@en ;
+    rdfs:comment "The error condition of a code unit sequence that is not well-formed for its encoding form. The sequence is not interpreted as characters."@en ;
+    cov:clauseNumber "C10" .
+
+unicode:CharacterModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage , gufo:AbstractIndividual ;
+    rdfs:label "character model"@en ;
+    rdfs:comment "The formal language of the core character model: code points, encoded characters, encoding forms, encoding schemes, and the conformance clauses of chapters 2 and 3."@en .
+
+unicode:incorporates a owl:ObjectProperty ;
+    rdfs:label "incorporates"@en ;
+    rdfs:comment "Links this standard to an annex or database that section 3.2.11 makes part of the version. The link is not an import."@en ;
+    rdfs:domain markup:NormativePublication ;
+    rdfs:range markup:NormativePublication .
+
+unicode:synchronizedWith a owl:ObjectProperty ;
+    rdfs:label "synchronized with"@en ;
+    rdfs:comment "Links this standard to ISO/IEC 10646, with which it is kept in synchronization. The link is not an amendment and not an import. This pin names no dated edition of that standard."@en ;
+    rdfs:domain markup:NormativePublication ;
+    rdfs:range markup:NormativePublication .

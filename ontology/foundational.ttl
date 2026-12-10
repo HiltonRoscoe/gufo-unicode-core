@@ -1,0 +1,53 @@
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/unicode#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Core spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for The Unicode Standard, Version 18.0.0, chapters 2 and 3.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this file. Domain classes are in
+        ontology/character-model.ttl. The clause map is docs/clause-map.md.
+        Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        unicode:specQuote is declared for local fidelity checks and must stay unused.
+
+        Reference rows, before any domain axiom.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        grove, xdm, xpath-functions, serialization. Not used. Chapters 2 and 3
+        do not mention them. Not imported. Their classes are not declared.
+
+        This publication. unicode:unicodeStandard is markup:NormativePublication
+        and markup:HostSpecification, and it defines unicode:characterModel.
+        No corrigendum after Version 18.0.0 is pinned. markup:amends is not used.
+
+        UAX #9, #15, #29, #31, and #41. T2. The core cites Version 18.0 of each
+        annex. The ontologies model a dated revision, which is a different
+        edition string. Citation records are ontology/references.ttl.
+        Those ontologies are not imported.
+        The four normalization forms are the same idea as UAX #15, so
+        unicode:NormalizationForm aligns with that class in ontology/alignment.ttl.
+        Not a subclass.
+
+        The other annexes in section 3.2.11, the Unicode Character Database,
+        and ISO/IEC 10646. T4 individuals of markup:ReferencedPublication.
+        No dated edition of ISO/IEC 10646 is in this pin. Not an import.
+        RFC 3629 is not named in chapters 2 or 3 and is not cited.
+
+        Chapters of this publication other than 2 and 3 are not leaves of this claim.
+    """@en .
+
+unicode:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

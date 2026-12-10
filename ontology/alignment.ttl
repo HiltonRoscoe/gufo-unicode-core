@@ -1,0 +1,20 @@
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. Same idea, different constraints.
+# This module does not import https://hiltonroscoe.com/ns/gufo/uax15#.
+# It does not declare a class in that namespace.
+# markup:alignsWith is used and not redeclared.
+# Cited edition: "Version 18.0 of UAX #15, Unicode Normalization Forms".
+# Modeled edition: "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0".
+# The citation record is ontology/references.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/unicode#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/unicode#character-model> ;
+    dc:title "gUFO-Unicode Core alignment"@en ;
+    rdfs:comment "The four normalization forms are the same idea as the UAX #15 enumeration. The annex algorithm and the character database stay outside this ontology."@en .
+
+unicode:NormalizationForm markup:alignsWith <https://hiltonroscoe.com/ns/gufo/uax15#NormalizationForm> .

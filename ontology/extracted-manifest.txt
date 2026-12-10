@@ -1,0 +1,140 @@
+FILE references/chapter-2.html
+SECTIONS
+G78		General Structure
+2-1-architectural-context	G78	        2.1 Architectural Context      
+2-1-1-basic-text-processes	2-1-architectural-context	        2.1.1  Basic Text Processes       
+G1564	2-1-architectural-context	        2.1.2  Text Elements, Characters, and Text Processes       
+G286353	2-1-architectural-context	        2.1.3  Text Processes and Encoding       
+G22773	G78	        2.2 Unicode Design Principles      
+G23892	G22773	        2.2.1  Universality       
+2-2-2-efficiency	G22773	        2.2.2  Efficiency       
+2-2-3-characters-not-glyphs	G22773	        2.2.3  Characters, Not Glyphs       
+G4315	G22773	        2.2.4  Semantics       
+2-2-5-plain-text	G22773	        2.2.5  Plain Text       
+G1275	G22773	        2.2.6  Logical Order       
+G25372	G22773	        2.2.7  Unification       
+G24876	G22773	        2.2.8  Dynamic Composition       
+G23849	G22773	        2.2.9  Stability       
+G285742	G22773	        2.2.10  Convertibility       
+2-3-compatibility-characters	G78	        2.3 Compatibility Characters      
+G284514	2-3-compatibility-characters	        2.3.1  Compatibility Variants       
+2-3-2-compatibility-decomposable-characters	2-3-compatibility-characters	        2.3.2  Compatibility Decomposable Characters       
+G284547	G78	        2.4 Code Points and Characters      
+G14505	G284547	        2.4.1  Types of Code Points       
+G14534	G78	        2.5 Encoding Forms      
+G12143	G14534	        2.5.1  UTF-32       
+G11149	G14534	        2.5.2  UTF-16       
+G12572	G14534	        2.5.3  UTF-8       
+G11201	G78	        2.6 Encoding Schemes      
+G18520	G78	        2.7 Unicode Strings      
+2-8-unicode-allocation	G78	        2.8 Unicode Allocation      
+2-8-1-planes	2-8-unicode-allocation	        2.8.1  Planes       
+G23319	2-8-unicode-allocation	        2.8.2  Allocation Areas and Blocks       
+G291194	2-8-unicode-allocation	        2.8.3  Assignment of Code Points       
+2-9-details-of-allocation	G78	        2.9 Details of Allocation      
+G286741	2-9-details-of-allocation	        2.9.1  Plane 0 (BMP)       
+G16517	2-9-details-of-allocation	        2.9.2  Plane 1 (SMP)       
+G285593	2-9-details-of-allocation	        2.9.3  Plane 2 (SIP)       
+2-9-4-plane-3-tip	2-9-details-of-allocation	        2.9.4  Plane 3 (TIP)       
+2-9-5-other-planes	2-9-details-of-allocation	        2.9.5  Other Planes       
+2-10-writing-direction	G78	        2.10 Writing Direction      
+G24455	G78	        2.11 Combining Characters      
+G23043	G24455	        2.11.1  Sequence of Base Characters and Combining Characters       
+G25637	G24455	        2.11.2  Multiple Combining Characters       
+G290429	G24455	        2.11.3  Ligated Multiple Base Characters       
+G4439	G24455	        2.11.4  Exhibiting Nonspacing Marks in Isolation       
+2-11-5-characters-and-grapheme-clusters	G24455	        2.11.5  “Characters” and Grapheme Clusters       
+2-12-equivalent-sequences	G78	        2.12 Equivalent Sequences      
+G287432	2-12-equivalent-sequences	        2.12.1  Normalization       
+G26768	2-12-equivalent-sequences	        2.12.2  Decompositions       
+G24159	2-12-equivalent-sequences	        2.12.3  Non-decomposition of Certain Diacritics       
+G27994	G78	        2.13 Special Characters      
+2-13-1-special-noncharacter-code-points	G27994	        2.13.1  Special Noncharacter Code Points       
+2-13-2-byte-order-mark-bom	G27994	        2.13.2  Byte Order Mark (BOM)       
+G21207	G27994	        2.13.3  Layout and Format Control Characters       
+2-13-4-the-replacement-character	G27994	        2.13.4  The Replacement Character       
+2-13-5-control-codes	G27994	        2.13.5  Control Codes       
+2-14-conforming-to-the-unicode-standard	G78	        2.14 Conforming to the Unicode Standard      
+2-14-1-characteristics-of-conformant-implementations	2-14-conforming-to-the-unicode-standard	        2.14.1  Characteristics of Conformant Implementations       
+2-14-2-unacceptable-behavior	2-14-conforming-to-the-unicode-standard	        2.14.2  Unacceptable Behavior       
+2-14-3-acceptable-behavior	2-14-conforming-to-the-unicode-standard	        2.14.3  Acceptable Behavior       
+2-14-4-supported-subsets	2-14-conforming-to-the-unicode-standard	        2.14.4  Supported Subsets       
+PRODUCTIONS
+PROVISIONS
+FILE references/chapter-3.html
+SECTIONS
+G769		Conformance
+3-1-versions-of-the-unicode-standard	G769	        3.1 Versions of the Unicode Standard      
+3-1-1-stability	3-1-versions-of-the-unicode-standard	        3.1.1  Stability       
+3-1-2-version-numbering	3-1-versions-of-the-unicode-standard	        3.1.2  Version Numbering       
+G63430	3-1-versions-of-the-unicode-standard	        3.1.3  Errata and Corrigenda       
+G34326	3-1-versions-of-the-unicode-standard	        3.1.4  References to the Unicode Standard       
+G63843	3-1-versions-of-the-unicode-standard	        3.1.5  Precision in Version Citation       
+3-1-6-references-to-unicode-character-properties	3-1-versions-of-the-unicode-standard	        3.1.6  References to Unicode Character Properties       
+G29934	3-1-versions-of-the-unicode-standard	        3.1.7  References to Unicode Algorithms       
+G35251	G769	        3.2 Conformance Requirements      
+3-2-1-code-points-unassigned-to-abstract-characters	G35251	        3.2.1  Code Points Unassigned to Abstract Characters       
+G22676	G35251	        3.2.2  Interpretation       
+G6000	G35251	        3.2.3  Modification       
+G54352	G35251	        3.2.4  Character Encoding Forms       
+G29771	G35251	        3.2.5  Character Encoding Schemes       
+G23695	G35251	        3.2.6  Bidirectional Text       
+G31417	G35251	        3.2.7  Normalization Forms       
+G33522	G35251	        3.2.8  Normative References       
+G29492	G35251	        3.2.9  Unicode Algorithms       
+G41420	G35251	        3.2.10  Default Casing Algorithms       
+G39269	G35251	        3.2.11  Unicode Standard Annexes       
+3-3-semantics	G769	        3.3 Semantics      
+3-3-1-definitions	3-3-semantics	        3.3.1  Definitions       
+3-3-2-character-identity-and-semantics	3-3-semantics	        3.3.2  Character Identity and Semantics       
+G43853	G769	        3.4 Characters and Encoding      
+G56178	G769	        3.5 Properties      
+3-5-1-types-of-properties	G56178	        3.5.1  Types of Properties       
+G41978	G56178	        3.5.2  Property Values       
+G41996	G56178	        3.5.3  Default Property Values       
+G82615	G56178	        3.5.4  Classification of Properties by Their Values       
+G48965	G56178	        3.5.5  Property Status       
+G37411	G56178	        3.5.6  Context Dependence       
+G41545	G56178	        3.5.7  Stability of Properties       
+G43291	G56178	        3.5.8  Simple and Derived Properties       
+G30174	G56178	        3.5.9  Property Aliases       
+G30201	G56178	        3.5.10  Private Use       
+G33324	G769	        3.6 Combination      
+3-6-1-combining-character-sequences	G33324	        3.6.1  Combining Character Sequences       
+G9641	G33324	        3.6.2  Variation Sequences       
+G52452	G33324	        3.6.3  Grapheme Clusters       
+G47579	G33324	        3.6.4  Application of Combining Marks       
+G50153	G769	        3.7 Decomposition      
+G742	G50153	        3.7.1  Compatibility Decomposition       
+G753	G50153	        3.7.2  Canonical Decomposition       
+G31582	G769	        3.8 Surrogates      
+G1732	G769	        3.9 Unicode Encoding Forms      
+G27142	G1732	        3.9.1  UTF-32       
+G26272	G1732	        3.9.2  UTF-16       
+G27792	G1732	        3.9.3  UTF-8       
+G27506	G1732	        3.9.4  Encoding Form Conversion       
+G33240	G1732	        3.9.5  Constraints on Conversion Processes       
+3-9-6-u-fffd-substitution-of-maximal-subparts	G1732	        3.9.6  U+FFFD Substitution of Maximal Subparts       
+G68202	G769	        3.10 Unicode Encoding Schemes      
+G36145	G769	        3.11 Normalization Forms      
+G50419	G36145	        3.11.1  Normalization Stability       
+3-11-2-combining-classes	G36145	        3.11.2  Combining Classes       
+G62779	G36145	        3.11.3  Specification of Unicode Normalization Forms       
+3-11-4-starters	G36145	        3.11.4  Starters       
+G61760	G36145	        3.11.5  Canonical Ordering Algorithm       
+G50827	G36145	        3.11.6  Canonical Composition Algorithm       
+G49620	G36145	        3.11.7  Definition of Normalization Forms       
+G49626	G769	        3.12 Conjoining Jamo Behavior      
+G24417	G49626	        3.12.1  Definitions       
+G55989	G49626	        3.12.2  Hangul Syllable Decomposition       
+G59413	G49626	        3.12.3  Hangul Syllable Composition       
+G59455	G49626	        3.12.4  Hangul Syllable Name Generation       
+G59484	G49626	        3.12.5  Sample Code for Hangul Algorithms       
+G57901	G769	        3.13 Default Case Algorithms      
+G47128	G57901	        3.13.1  Definitions       
+G54277	G57901	        3.13.2  Default Case Conversion       
+G52130	G57901	        3.13.3  Default Case Folding       
+G53295	G57901	        3.13.4  Default Case Detection       
+G54133	G57901	        3.13.5  Default Caseless Matching       
+PRODUCTIONS
+PROVISIONS

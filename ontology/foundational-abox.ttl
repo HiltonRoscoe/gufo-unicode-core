@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/unicode#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/unicode#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Core spine examples"@en ;
+    rdfs:comment "Phase 1 spine examples. Individuals of the character model are in ontology/character-model-abox.ttl. This file stays free of domain classes."@en .

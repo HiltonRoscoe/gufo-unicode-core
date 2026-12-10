@@ -1,0 +1,227 @@
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/unicode#character-model-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Core character model competency questions"@en ;
+    rdfs:comment "Questions for the character model. A negative is an inconsistency probe or an asserted disjointness. An expected count of 0 is not used."@en .
+
+unicode:cq-four-forms a cq:Question ;
+    cq:id "four-normalization-forms" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        SELECT ?form WHERE { ?form a unicode:NormalizationForm }
+        """ .
+
+unicode:cq-seven-schemes a cq:Question ;
+    cq:id "seven-encoding-schemes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 7 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        SELECT ?scheme WHERE { ?scheme a unicode:EncodingScheme }
+        """ .
+
+unicode:cq-scalar a cq:Question ;
+    cq:id "graphic-is-scalar" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        ASK { unicode:u0061 a unicode:UnicodeScalarValue }
+        """ .
+
+unicode:cq-encoded a cq:Question ;
+    cq:id "encoded-character-links" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        ASK {
+            unicode:encoded0061 unicode:encodes unicode:latinSmallLetterA ;
+                unicode:assignedCodePoint unicode:u0061 .
+        }
+        """ .
+
+unicode:cq-noncharacter a cq:Question ;
+    cq:id "fffe-is-noncharacter" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        ASK { unicode:uFFFE a unicode:NoncharacterCodePoint }
+        """ .
+
+unicode:cq-sixty-six a cq:Question ;
+    cq:id "sixty-six-noncharacters" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 66 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        SELECT ?cp WHERE { ?cp a unicode:NoncharacterCodePoint }
+        """ .
+
+unicode:cq-planes a cq:Question ;
+    cq:id "seventeen-planes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 17 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        SELECT ?plane WHERE { ?plane a unicode:Plane }
+        """ .
+
+unicode:cq-serializes a cq:Question ;
+    cq:id "utf16be-serializes-utf16" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        ASK {
+            unicode:utf16beScheme unicode:serializes unicode:utf16Form ;
+                unicode:initialUFEFFIsContent true .
+            unicode:utf16Scheme unicode:initialUFEFFIsContent false .
+        }
+        """ .
+
+unicode:cq-defines a cq:Question ;
+    cq:id "standard-defines-model" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { unicode:unicodeStandard markup:defines unicode:characterModel }
+        """ .
+
+unicode:cq-incorporates a cq:Question ;
+    cq:id "standard-incorporates-uax15" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        ASK { unicode:unicodeStandard unicode:incorporates unicode:uax15 }
+        """ .
+
+unicode:cq-aligns a cq:Question ;
+    cq:id "normalization-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { unicode:NormalizationForm markup:alignsWith <https://hiltonroscoe.com/ns/gufo/uax15#NormalizationForm> }
+        """ .
+
+unicode:cq-clauses a cq:Question ;
+    cq:id "twenty-conformance-clauses" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 20 ;
+    cq:sparql """
+        PREFIX unicode: <https://hiltonroscoe.com/ns/gufo/unicode#>
+        SELECT ?clause WHERE { ?clause a unicode:ConformanceClause }
+        """ .
+
+unicode:cq-form-scheme a cq:Question ;
+    cq:id "form-disjoint-scheme" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left unicode:EncodingForm ;
+    cq:right unicode:EncodingScheme .
+
+unicode:cq-scalar-disjoint a cq:Question ;
+    cq:id "scalar-disjoint-surrogate" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left unicode:SurrogateCodePoint ;
+    cq:right unicode:UnicodeScalarValue .
+
+unicode:cq-fifth-form a cq:Question ;
+    cq:id "fifth-normalization-form" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        unicode:probeForm a unicode:NormalizationForm .
+        unicode:probeForm owl:differentFrom unicode:nfd , unicode:nfc , unicode:nfkd , unicode:nfkc .
+        """ .
+
+unicode:cq-surrogate-encoded a cq:Question ;
+    cq:id "surrogate-not-encoded" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        unicode:assignedCodePoint a owl:ObjectProperty .
+        unicode:probeCharacter a unicode:EncodedCharacter ;
+            unicode:assignedCodePoint unicode:uD800 .
+        """ .
+
+unicode:cq-scheme-form a cq:Question ;
+    cq:id "scheme-is-not-a-form" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        unicode:utf8Scheme a unicode:EncodingForm .
+        """ .
+
+unicode:cq-scalar-probe a cq:Question ;
+    cq:id "surrogate-is-not-scalar" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        unicode:uD800 a unicode:UnicodeScalarValue .
+        """ .
+
+unicode:cq-control-range a cq:Question ;
+    cq:id "control-range" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        unicode:codePointValue a owl:DatatypeProperty .
+        unicode:probeControl a unicode:ControlCodePoint ;
+            unicode:codePointValue "65"^^xsd:integer .
+        """ .
+
+unicode:cq-private-noncharacter a cq:Question ;
+    cq:id "noncharacter-not-private-use" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        unicode:uFDD0 a unicode:PrivateUseCodePoint .
+        """ .
+
+unicode:cq-overridable a cq:Question ;
+    cq:id "overridable-stays-normative" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        unicode:hasStatus a owl:ObjectProperty .
+        unicode:uppercaseProperty unicode:hasStatus unicode:provisionalStatus .
+        unicode:normativeStatus owl:differentFrom unicode:provisionalStatus .
+        """ .
