@@ -1,0 +1,26 @@
+machine Lowercase /* Rule R2 maps each character of the string to its lowercase mapping. The case-mapping rows are not copied. The after-state is not uppercase and not titlecase. */
+
+sees UnicodeLowercase
+
+variables
+  phase /* Current operation phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event toLowercase /* The string is not identified with the mapping table. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ lowercased
+  end
+
+end

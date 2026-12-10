@@ -1,0 +1,26 @@
+machine NfkcCasefold /* Rule R5 maps each character through NFKC_Casefold and then normalizes the result to NFC. That after-state is not plain case folding and not normalization alone. The derived property rows are not copied. */
+
+sees UnicodeNfkcCasefold
+
+variables
+  phase /* Current operation phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event toNfkcCasefold /* The string is not identified with the mapping table. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ nfkcCasefolded
+  end
+
+end

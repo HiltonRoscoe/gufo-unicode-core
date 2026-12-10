@@ -1,0 +1,15 @@
+context UnicodeHangulDecompose /* Carriers for section 3.12.2. Character is unicode:EncodedCharacter. */
+
+sets
+  Character /* Individuals of unicode:EncodedCharacter. The character is not the string. */
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or hangulDecomposed. Not an OWL class. */
+
+constants
+  pending /* The mapping has not been applied. */
+  hangulDecomposed /* The mapping has been applied. */
+
+axioms
+  @phases partition(Phase,{pending},{hangulDecomposed}) /* The two phases are distinct and exhaust Phase. */
+
+end

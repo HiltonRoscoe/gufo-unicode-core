@@ -1,0 +1,39 @@
+machine Compose_flag /* Superposition. composedFlag records that the mapping has been applied. */
+
+refines Compose
+
+sees UnicodeCompose
+
+variables
+  phase /* Current mapping phase. */
+  composedFlag /* The mapping has been applied. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag composedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=composed⇔composedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag composedFlag ≔ FALSE
+  end
+
+  event compose /* Same guards. Sets the flag as the phase changes. */
+  refines compose
+  any source text notBlocked primaryGiven
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_char source∈Character
+  @grd_notBlocked_type notBlocked∈BOOL
+  @grd_notBlocked notBlocked=TRUE
+  @grd_primaryGiven_type primaryGiven∈BOOL
+  @grd_primaryGiven primaryGiven=TRUE
+  then
+  @act_phase phase ≔ composed
+  @act_flag composedFlag ≔ TRUE
+  end
+
+end

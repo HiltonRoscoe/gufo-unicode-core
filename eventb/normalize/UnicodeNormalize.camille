@@ -1,0 +1,20 @@
+context UnicodeNormalize /* Carriers for definitions D118 through D121. Form is unicode:NormalizationForm. There is no fifth form in this set. */
+
+sets
+  Form /* The four normalization forms. No fifth form. */
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or normalized. Not an OWL class. */
+
+constants
+  nfd /* Normalization Form D. */
+  nfc /* Normalization Form C. */
+  nfkd /* Normalization Form KD. */
+  nfkc /* Normalization Form KC. */
+  pending /* The string has not been normalized. */
+  normalized /* The string is in the chosen form. */
+
+axioms
+  @forms partition(Form,{nfd},{nfc},{nfkd},{nfkc}) /* The four forms, and no fifth. */
+  @phases partition(Phase,{pending},{normalized}) /* The two phases are distinct and exhaust Phase. */
+
+end

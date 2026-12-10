@@ -31,6 +31,9 @@ ontology/extracted-manifest.txt    re-extraction of references/
 ontology/provisions.tsv            requirement rows; empty for this HTML
 cq/                                competency questions the gate executes
 docs/clause-map.md                 clause to phase map
+eventb/                            Camille text and the Event-B coverage registry
 ```
 
 The reference rows are in the spine comment and in `docs/clause-map.md`. Modules of this specification import one another. They do not import an annex ontology: the core cites Version 18.0 of each annex, and those ontologies model a dated revision.
+
+Event-B source is the Camille text under `eventb/`. `eventb/behavior-coverage.ttl` imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and does not import the character model. No reasoned module names that vocabulary. A Rodin save is not committed. The ontology text remains CC BY 4.0.

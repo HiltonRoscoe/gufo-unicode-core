@@ -1,0 +1,31 @@
+machine FormConversion /* Abstract machine for D93. A conformant conversion treats an ill-formed code unit sequence as an error and neither interprets nor emits one. */
+
+sees UnicodeFormConversion
+
+variables
+  phase /* Current conversion phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event convert /* Enabled only for a well-formed input. Clauses C9 and C10 are this guard. The code is not the subject. */
+  any source target text wellFormed
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Form
+  @grd_target target∈Form
+  @grd_text text∈String
+  @grd_other source≠target
+  @grd_well_type wellFormed∈BOOL
+  @grd_well wellFormed=TRUE
+  then
+  @act_phase phase ≔ converted
+  end
+
+end

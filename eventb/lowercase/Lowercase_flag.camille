@@ -1,0 +1,34 @@
+machine Lowercase_flag /* Superposition. lowercasedFlag records that the operation has run. */
+
+refines Lowercase
+
+sees UnicodeLowercase
+
+variables
+  phase /* Current operation phase. */
+  lowercasedFlag /* The operation has run. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag lowercasedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=lowercased⇔lowercasedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag lowercasedFlag ≔ FALSE
+  end
+
+  event toLowercase /* Same guards. Sets the flag as the phase changes. */
+  refines toLowercase
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ lowercased
+  @act_flag lowercasedFlag ≔ TRUE
+  end
+
+end

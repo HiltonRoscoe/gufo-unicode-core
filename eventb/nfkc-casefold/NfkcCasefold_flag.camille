@@ -1,0 +1,34 @@
+machine NfkcCasefold_flag /* Superposition. nfkcCasefoldedFlag records that the operation has run. */
+
+refines NfkcCasefold
+
+sees UnicodeNfkcCasefold
+
+variables
+  phase /* Current operation phase. */
+  nfkcCasefoldedFlag /* The operation has run. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag nfkcCasefoldedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=nfkcCasefolded⇔nfkcCasefoldedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag nfkcCasefoldedFlag ≔ FALSE
+  end
+
+  event toNfkcCasefold /* Same guards. Sets the flag as the phase changes. */
+  refines toNfkcCasefold
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ nfkcCasefolded
+  @act_flag nfkcCasefoldedFlag ≔ TRUE
+  end
+
+end

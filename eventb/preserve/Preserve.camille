@@ -1,0 +1,28 @@
+machine Preserve /* Abstract machine for clause C7. A process that purports not to modify a valid coded character sequence may replace it only by a canonical-equivalent sequence. */
+
+sees UnicodePreserve
+
+variables
+  phase /* Whether the interpretation has been kept. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event preserve /* Section 2.14.2 forbids corrupting an unsupported character. That prohibition is this same after-state. */
+  any text purportsUnmodified
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_purport_type purportsUnmodified∈BOOL
+  @grd_purport purportsUnmodified=TRUE
+  then
+  @act_phase phase ≔ equivalent
+  end
+
+end

@@ -1,0 +1,14 @@
+context UnicodeNfkcCasefold /* Carriers for rule R5 of section 3.13.3. The string is unicode:UnicodeString. */
+
+sets
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or nfkcCasefolded. Not an OWL class. */
+
+constants
+  pending /* The operation has not run. */
+  nfkcCasefolded /* The operation has run. */
+
+axioms
+  @phases partition(Phase,{pending},{nfkcCasefolded}) /* The two phases are distinct and exhaust Phase. */
+
+end

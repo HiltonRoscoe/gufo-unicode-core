@@ -1,0 +1,14 @@
+context UnicodeUppercase /* Carriers for R1 of section 3.13.2. The string is unicode:UnicodeString. */
+
+sets
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or uppercased. Not an OWL class. */
+
+constants
+  pending /* The operation has not run. */
+  uppercased /* The operation has run. */
+
+axioms
+  @phases partition(Phase,{pending},{uppercased}) /* The two phases are distinct and exhaust Phase. */
+
+end

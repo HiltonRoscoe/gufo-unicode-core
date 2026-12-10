@@ -1,0 +1,15 @@
+context UnicodeSerialize /* Carriers for section 2.6. Scheme is unicode:EncodingScheme. The string is unicode:UnicodeString. Phase is machine state. Byte order is a separate sentence. */
+
+sets
+  Scheme /* Individuals of unicode:EncodingScheme. A scheme is not an encoding form. */
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or serialized. Not an OWL class. */
+
+constants
+  pending /* The code units have not been written as bytes. */
+  serialized /* The code units have a byte serialization. */
+
+axioms
+  @phases partition(Phase,{pending},{serialized}) /* The two phases are distinct and exhaust Phase. */
+
+end

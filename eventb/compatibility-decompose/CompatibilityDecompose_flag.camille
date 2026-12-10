@@ -1,0 +1,37 @@
+machine CompatibilityDecompose_flag /* Superposition. compatibilityDecomposedFlag records that the mapping has been applied. */
+
+refines CompatibilityDecompose
+
+sees UnicodeCompatibilityDecompose
+
+variables
+  phase /* Current mapping phase. */
+  compatibilityDecomposedFlag /* The mapping has been applied. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag compatibilityDecomposedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=compatibilityDecomposed⇔compatibilityDecomposedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag compatibilityDecomposedFlag ≔ FALSE
+  end
+
+  event decompose /* Same guards. Sets the flag as the phase changes. */
+  refines decompose
+  any source text mappingGiven
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_char source∈Character
+  @grd_mappingGiven_type mappingGiven∈BOOL
+  @grd_mappingGiven mappingGiven=TRUE
+  then
+  @act_phase phase ≔ compatibilityDecomposed
+  @act_flag compatibilityDecomposedFlag ≔ TRUE
+  end
+
+end

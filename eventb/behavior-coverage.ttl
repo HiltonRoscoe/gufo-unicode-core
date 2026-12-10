@@ -1,0 +1,2084 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+
+# Sentences of chapters 2 and 3 considered for Rodin.
+# Not part of the reasoned ontology. character-model.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the character-model module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# .
+
+<https://hiltonroscoe.com/ns/gufo/unicode#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Unicode core Event-B coverage"@en ;
+    rdfs:comment "Sentences of chapters 2 and 3 considered for Rodin. Developments are the directories under eventb/."@en .
+
+unicode:EventB-form-transform-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "UnicodeFormTransform.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Classification; claim: carrier set. The set names encoding-form individuals. UTF-8, UTF-16, and UTF-32 stay one carrier."@en ;
+    rdfs:label "form-transform form carrier"@en .
+
+unicode:EventB-form-transform-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeFormTransform.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The Unicode string stays a separate individual from the encoding form."@en ;
+    rdfs:label "form-transform string carrier"@en .
+
+unicode:EventB-form-transform-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeFormTransform.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending converted. Axiom phases partitions Phase into pending and converted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "form-transform phase"@en .
+
+unicode:EventB-form-transform-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "FormTransform.bum" ;
+    ebcov:rodinElement "transform" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Form" ;
+    ebcov:guard "target∈Form" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Transition; claim: pending, after converted. Section 2.5 says each of the three encoding forms can be transformed into either of the other two without loss of data. The bit tables of sections 2.5.1 through 2.5.3 are not this after-state. The string and the form stay distinct individuals."@en ;
+    rdfs:label "encoding-form transformation"@en .
+
+unicode:EventB-form-transform-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "FormTransform_flag.bum" ;
+    ebcov:rodinElement "transform" ;
+    ebcov:refines "transform" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Form" ;
+    ebcov:guard "target∈Form" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:action "convertedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Transition; claim: pending, after converted. The concrete event sets convertedFlag as the phase becomes converted."@en ;
+    rdfs:label "encoding-form transformation refinement"@en .
+
+unicode:EventB-form-transform-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "FormTransform_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals converted exactly when convertedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "encoding-form transformation gluing invariant"@en .
+
+unicode:EventB-form-transform-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormTransform_flag.bum" ;
+    ebcov:rodinElement "convertedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of converted. The variable is not a gUFO class."@en ;
+    rdfs:label "encoding-form transformation flag"@en .
+
+unicode:EventB-form-conversion-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "UnicodeFormConversion.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Classification; claim: carrier set. The set names the encoding forms a conversion reads and writes."@en ;
+    rdfs:label "form-conversion form carrier"@en .
+
+unicode:EventB-form-conversion-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeFormConversion.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The Unicode string stays distinct from the encoding form."@en ;
+    rdfs:label "form-conversion string carrier"@en .
+
+unicode:EventB-form-conversion-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeFormConversion.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending converted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "form-conversion phase"@en .
+
+unicode:EventB-form-conversion-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "FormConversion.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Form" ;
+    ebcov:guard "target∈Form" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=TRUE" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Transition; claim: well-formed, after converted. Definition D93 converts code unit sequences of one encoding form to code unit sequences of another. Clause C10 disables the event for an ill-formed sequence, and clause C9 requires that the event not emit an ill-formed sequence. Those clauses are the wellFormed guard. They are not subjects. Section 3.9.5 does not choose one error recovery, so that recovery is not this after-state."@en ;
+    rdfs:label "encoding-form conversion"@en .
+
+unicode:EventB-form-conversion-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "FormConversion_flag.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:refines "convert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Form" ;
+    ebcov:guard "target∈Form" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=TRUE" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:action "convertedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Transition; claim: well-formed, after converted. The concrete event sets convertedFlag as the phase becomes converted."@en ;
+    rdfs:label "encoding-form conversion refinement"@en .
+
+unicode:EventB-form-conversion-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rodinComponent "FormConversion_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals converted exactly when convertedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "encoding-form conversion gluing invariant"@en .
+
+unicode:EventB-form-conversion-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormConversion_flag.bum" ;
+    ebcov:rodinElement "convertedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of converted. The variable is not a gUFO class."@en ;
+    rdfs:label "encoding-form conversion flag"@en .
+
+unicode:EventB-serialize-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rodinComponent "UnicodeSerialize.buc" ;
+    ebcov:rodinElement "Scheme" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme; class: Classification; claim: carrier set. The set names encoding-scheme individuals. A scheme is not an encoding form."@en ;
+    rdfs:label "serialize scheme carrier"@en .
+
+unicode:EventB-serialize-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeSerialize.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string stays distinct from the scheme."@en ;
+    rdfs:label "serialize string carrier"@en .
+
+unicode:EventB-serialize-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeSerialize.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending serialized. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "serialize phase"@en .
+
+unicode:EventB-serialize-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rodinComponent "Serialize.bum" ;
+    ebcov:rodinElement "serialize" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Scheme" ;
+    ebcov:guard "target∈Scheme" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ serialized" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme; class: Transition; claim: pending, after serialized. Section 2.6 defines byte serialization as the process that writes integral code units into a well-defined byte sequence. The seven scheme names are the enumeration, not this after-state. Which byte order a mark selects is a separate sentence in section 3.10."@en ;
+    rdfs:label "byte serialization"@en .
+
+unicode:EventB-serialize-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rodinComponent "Serialize_flag.bum" ;
+    ebcov:rodinElement "serialize" ;
+    ebcov:refines "serialize" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Scheme" ;
+    ebcov:guard "target∈Scheme" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ serialized" ;
+    ebcov:action "serializedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme; class: Transition; claim: pending, after serialized. The concrete event sets serializedFlag as the phase becomes serialized."@en ;
+    rdfs:label "byte serialization refinement"@en .
+
+unicode:EventB-serialize-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rodinComponent "Serialize_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals serialized exactly when serializedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "byte serialization gluing invariant"@en .
+
+unicode:EventB-serialize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Serialize_flag.bum" ;
+    ebcov:rodinElement "serializedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of serialized. The variable is not a gUFO class."@en ;
+    rdfs:label "byte serialization flag"@en .
+
+unicode:EventB-bom-big-unmarked a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnmarkedEndianScheme> ;
+    ebcov:rodinComponent "UnicodeBomBig.buc" ;
+    ebcov:rodinElement "Unmarked" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnmarkedEndianScheme; class: Classification; claim: enumeration. The set copies utf16Scheme and utf32Scheme and no other scheme."@en ;
+    rdfs:label "bom-big unmarked carrier"@en .
+
+unicode:EventB-bom-big-endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "UnicodeBomBig.buc" ;
+    ebcov:rodinElement "Endianness" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Classification; claim: enumeration. The set copies bigEndian and littleEndian and no other byte order."@en ;
+    rdfs:label "bom-big endianness carrier"@en .
+
+unicode:EventB-bom-big-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeBomBig.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending selected. selected is machine state. It is not unicode:bigEndian, because one constant cannot inhabit Endianness and Phase. The guard order=bigEndian names that individual."@en ;
+    rdfs:label "bom-big phase"@en .
+
+unicode:EventB-bom-big-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "BomBig.bum" ;
+    ebcov:rodinElement "distinguish" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=bigEndian" ;
+    ebcov:guard "feffOrAbsent∈BOOL" ;
+    ebcov:guard "feffOrAbsent=TRUE" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FEFF or no mark, after bigEndian. Section 3.10 says an initial byte sequence for U+FEFF marks big-endian order, and that the order is big-endian when no byte order mark and no higher-level protocol is present. The guard order=bigEndian names that individual. The phase becomes selected, which is not a second endianness class. The little-endian mark is a different after-state. Fixed-endian schemes keep a constant byte order and are not this event. Clause C11 is this guard, not a subject."@en ;
+    rdfs:label "big-endian byte order"@en .
+
+unicode:EventB-bom-big-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "BomBig_flag.bum" ;
+    ebcov:rodinElement "distinguish" ;
+    ebcov:refines "distinguish" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=bigEndian" ;
+    ebcov:guard "feffOrAbsent∈BOOL" ;
+    ebcov:guard "feffOrAbsent=TRUE" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "bigEndianFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FEFF or no mark, after bigEndian. The concrete event sets bigEndianFlag as the phase becomes selected."@en ;
+    rdfs:label "big-endian byte order refinement"@en .
+
+unicode:EventB-bom-big-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "BomBig_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals selected exactly when bigEndianFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "big-endian byte order gluing invariant"@en .
+
+unicode:EventB-bom-big-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BomBig_flag.bum" ;
+    ebcov:rodinElement "bigEndianFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the big-endian selection. The variable is not a gUFO class."@en ;
+    rdfs:label "big-endian byte order flag"@en .
+
+unicode:EventB-bom-little-unmarked a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnmarkedEndianScheme> ;
+    ebcov:rodinComponent "UnicodeBomLittle.buc" ;
+    ebcov:rodinElement "Unmarked" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnmarkedEndianScheme; class: Classification; claim: enumeration. The set copies the two unmarked wide schemes and no fixed-endian scheme."@en ;
+    rdfs:label "bom-little unmarked carrier"@en .
+
+unicode:EventB-bom-little-endian a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "UnicodeBomLittle.buc" ;
+    ebcov:rodinElement "Endianness" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Classification; claim: enumeration. The set copies both byte orders and no other."@en ;
+    rdfs:label "bom-little endianness carrier"@en .
+
+unicode:EventB-bom-little-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeBomLittle.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending selected. selected is machine state. It is not unicode:littleEndian, because one constant cannot inhabit Endianness and Phase. The guard order=littleEndian names that individual."@en ;
+    rdfs:label "bom-little phase"@en .
+
+unicode:EventB-bom-little-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "BomLittle.bum" ;
+    ebcov:rodinElement "distinguish" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=littleEndian" ;
+    ebcov:guard "fffe∈BOOL" ;
+    ebcov:guard "fffe=TRUE" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FFFE mark, after littleEndian. Section 3.10 says an initial byte-reversed U+FEFF marks little-endian order for the UTF-16 and UTF-32 schemes. The guard order=littleEndian names that individual. The phase becomes selected. That after-state is not the big-endian outcome and not the byte serialization itself."@en ;
+    rdfs:label "little-endian byte order"@en .
+
+unicode:EventB-bom-little-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "BomLittle_flag.bum" ;
+    ebcov:rodinElement "distinguish" ;
+    ebcov:refines "distinguish" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=littleEndian" ;
+    ebcov:guard "fffe∈BOOL" ;
+    ebcov:guard "fffe=TRUE" ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:action "littleEndianFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FFFE mark, after littleEndian. The concrete event sets littleEndianFlag as the phase becomes selected."@en ;
+    rdfs:label "little-endian byte order refinement"@en .
+
+unicode:EventB-bom-little-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
+    ebcov:rodinComponent "BomLittle_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals selected exactly when littleEndianFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "little-endian byte order gluing invariant"@en .
+
+unicode:EventB-bom-little-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BomLittle_flag.bum" ;
+    ebcov:rodinElement "littleEndianFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the little-endian selection. The variable is not a gUFO class."@en ;
+    rdfs:label "little-endian byte order flag"@en .
+
+unicode:EventB-scheme-preserve-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rodinComponent "UnicodeSchemePreserve.buc" ;
+    ebcov:rodinElement "Scheme" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme; class: Classification; claim: carrier set. The source and target schemes stay distinct from the string."@en ;
+    rdfs:label "scheme-preserve scheme carrier"@en .
+
+unicode:EventB-scheme-preserve-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeSchemePreserve.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string whose interpretation is kept."@en ;
+    rdfs:label "scheme-preserve string carrier"@en .
+
+unicode:EventB-scheme-preserve-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeSchemePreserve.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending equivalent. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "scheme-preserve phase"@en .
+
+unicode:EventB-scheme-preserve-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "SchemePreserve.bum" ;
+    ebcov:rodinElement "preserve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Scheme" ;
+    ebcov:guard "target∈Scheme" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ equivalent" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: scheme change, after equivalent. Section 3.10 says that converting an initial byte order mark from UTF-16 to UTF-8 and then to UTF-16BE must not change whether U+FEFF is a mark or ZERO WIDTH NO-BREAK SPACE. That change would modify the interpretation. The after-state is the unchanged interpretation, not a new endianness."@en ;
+    rdfs:label "scheme conversion preserves interpretation"@en .
+
+unicode:EventB-scheme-preserve-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "SchemePreserve_flag.bum" ;
+    ebcov:rodinElement "preserve" ;
+    ebcov:refines "preserve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Scheme" ;
+    ebcov:guard "target∈Scheme" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ equivalent" ;
+    ebcov:action "equivalentFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: scheme change, after equivalent. The concrete event sets equivalentFlag as the phase becomes equivalent."@en ;
+    rdfs:label "scheme conversion preserves interpretation refinement"@en .
+
+unicode:EventB-scheme-preserve-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "SchemePreserve_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals equivalent exactly when equivalentFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "scheme conversion preserves interpretation gluing invariant"@en .
+
+unicode:EventB-scheme-preserve-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemePreserve_flag.bum" ;
+    ebcov:rodinElement "equivalentFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of equivalent. The variable is not a gUFO class."@en ;
+    rdfs:label "scheme conversion preserves interpretation flag"@en .
+
+unicode:EventB-canonical-decompose-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "UnicodeCanonicalDecompose.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: carrier set. The encoded character stays distinct from the string."@en ;
+    rdfs:label "canonical-decompose character carrier"@en .
+
+unicode:EventB-canonical-decompose-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeCanonicalDecompose.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that is rewritten."@en ;
+    rdfs:label "canonical-decompose string carrier"@en .
+
+unicode:EventB-canonical-decompose-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeCanonicalDecompose.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending canonicallyDecomposed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "canonical-decompose phase"@en .
+
+unicode:EventB-canonical-decompose-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "CanonicalDecompose.bum" ;
+    ebcov:rodinElement "decompose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "mappingGiven∈BOOL" ;
+    ebcov:guard "mappingGiven=TRUE" ;
+    ebcov:action "phase ≔ canonicallyDecomposed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: mapping given, after canonicallyDecomposed. Definition D68 replaces a character by the recursive canonical mappings, including the Hangul mappings of section 3.12, until no character can be decomposed further. The mapping pairs in the character database are not copied. Reordering the marks is a separate shape."@en ;
+    rdfs:label "canonical decompose"@en .
+
+unicode:EventB-canonical-decompose-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "CanonicalDecompose_flag.bum" ;
+    ebcov:rodinElement "decompose" ;
+    ebcov:refines "decompose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "mappingGiven∈BOOL" ;
+    ebcov:guard "mappingGiven=TRUE" ;
+    ebcov:action "phase ≔ canonicallyDecomposed" ;
+    ebcov:action "canonicallyDecomposedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: mapping given, after canonicallyDecomposed. The concrete event sets canonicallyDecomposedFlag as the phase becomes canonicallyDecomposed."@en ;
+    rdfs:label "canonical decompose refinement"@en .
+
+unicode:EventB-canonical-decompose-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "CanonicalDecompose_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals canonicallyDecomposed exactly when canonicallyDecomposedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "canonical decompose gluing invariant"@en .
+
+unicode:EventB-canonical-decompose-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CanonicalDecompose_flag.bum" ;
+    ebcov:rodinElement "canonicallyDecomposedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of canonicallyDecomposed. The variable is not a gUFO class."@en ;
+    rdfs:label "canonical decompose flag"@en .
+
+unicode:EventB-compatibility-decompose-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "UnicodeCompatibilityDecompose.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: carrier set. The encoded character stays distinct from the string."@en ;
+    rdfs:label "compatibility-decompose character carrier"@en .
+
+unicode:EventB-compatibility-decompose-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeCompatibilityDecompose.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that is rewritten."@en ;
+    rdfs:label "compatibility-decompose string carrier"@en .
+
+unicode:EventB-compatibility-decompose-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeCompatibilityDecompose.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending compatibilityDecomposed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "compatibility-decompose phase"@en .
+
+unicode:EventB-compatibility-decompose-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "CompatibilityDecompose.bum" ;
+    ebcov:rodinElement "decompose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "mappingGiven∈BOOL" ;
+    ebcov:guard "mappingGiven=TRUE" ;
+    ebcov:action "phase ≔ compatibilityDecomposed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: mapping given, after compatibilityDecomposed. Definition D65 replaces a character by the recursive compatibility and canonical mappings until no character can be decomposed further. The character-database pairs are not copied. Reordering the marks is a separate shape. The after-state is not the canonical decomposition."@en ;
+    rdfs:label "compatibility decompose"@en .
+
+unicode:EventB-compatibility-decompose-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "CompatibilityDecompose_flag.bum" ;
+    ebcov:rodinElement "decompose" ;
+    ebcov:refines "decompose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "mappingGiven∈BOOL" ;
+    ebcov:guard "mappingGiven=TRUE" ;
+    ebcov:action "phase ≔ compatibilityDecomposed" ;
+    ebcov:action "compatibilityDecomposedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: mapping given, after compatibilityDecomposed. The concrete event sets compatibilityDecomposedFlag as the phase becomes compatibilityDecomposed."@en ;
+    rdfs:label "compatibility decompose refinement"@en .
+
+unicode:EventB-compatibility-decompose-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "CompatibilityDecompose_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals compatibilityDecomposed exactly when compatibilityDecomposedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "compatibility decompose gluing invariant"@en .
+
+unicode:EventB-compatibility-decompose-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompatibilityDecompose_flag.bum" ;
+    ebcov:rodinElement "compatibilityDecomposedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of compatibilityDecomposed. The variable is not a gUFO class."@en ;
+    rdfs:label "compatibility decompose flag"@en .
+
+unicode:EventB-compose-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "UnicodeCompose.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: carrier set. The encoded character stays distinct from the string."@en ;
+    rdfs:label "compose character carrier"@en .
+
+unicode:EventB-compose-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeCompose.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that is rewritten."@en ;
+    rdfs:label "compose string carrier"@en .
+
+unicode:EventB-compose-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeCompose.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending composed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "compose phase"@en .
+
+unicode:EventB-compose-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "Compose.bum" ;
+    ebcov:rodinElement "compose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "notBlocked∈BOOL" ;
+    ebcov:guard "notBlocked=TRUE" ;
+    ebcov:guard "primaryGiven∈BOOL" ;
+    ebcov:guard "primaryGiven=TRUE" ;
+    ebcov:action "phase ≔ composed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: non-blocked primary pair, after composed. Definition D117 replaces a starter by the primary composite of a non-blocked pair and deletes the following character. The primary-composite list is computed from the character database and is not copied. The starter and the composite stay encoded characters."@en ;
+    rdfs:label "compose"@en .
+
+unicode:EventB-compose-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "Compose_flag.bum" ;
+    ebcov:rodinElement "compose" ;
+    ebcov:refines "compose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "notBlocked∈BOOL" ;
+    ebcov:guard "notBlocked=TRUE" ;
+    ebcov:guard "primaryGiven∈BOOL" ;
+    ebcov:guard "primaryGiven=TRUE" ;
+    ebcov:action "phase ≔ composed" ;
+    ebcov:action "composedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: non-blocked primary pair, after composed. The concrete event sets composedFlag as the phase becomes composed."@en ;
+    rdfs:label "compose refinement"@en .
+
+unicode:EventB-compose-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "Compose_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals composed exactly when composedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "compose gluing invariant"@en .
+
+unicode:EventB-compose-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Compose_flag.bum" ;
+    ebcov:rodinElement "composedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of composed. The variable is not a gUFO class."@en ;
+    rdfs:label "compose flag"@en .
+
+unicode:EventB-hangul-decompose-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "UnicodeHangulDecompose.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: carrier set. The encoded character stays distinct from the string."@en ;
+    rdfs:label "hangul-decompose character carrier"@en .
+
+unicode:EventB-hangul-decompose-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeHangulDecompose.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that is rewritten."@en ;
+    rdfs:label "hangul-decompose string carrier"@en .
+
+unicode:EventB-hangul-decompose-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeHangulDecompose.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending hangulDecomposed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "hangul-decompose phase"@en .
+
+unicode:EventB-hangul-decompose-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "HangulDecompose.bum" ;
+    ebcov:rodinElement "decompose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:action "phase ≔ hangulDecomposed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: precomposed syllable, after hangulDecomposed. Section 3.12.2 maps a precomposed Hangul syllable to its full canonical jamo sequence. The index arithmetic is the method. This after-state is that the syllable has been replaced by that sequence. The arithmetic operators are not a Camille formula of this row."@en ;
+    rdfs:label "hangul decompose"@en .
+
+unicode:EventB-hangul-decompose-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "HangulDecompose_flag.bum" ;
+    ebcov:rodinElement "decompose" ;
+    ebcov:refines "decompose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:action "phase ≔ hangulDecomposed" ;
+    ebcov:action "hangulDecomposedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: precomposed syllable, after hangulDecomposed. The concrete event sets hangulDecomposedFlag as the phase becomes hangulDecomposed."@en ;
+    rdfs:label "hangul decompose refinement"@en .
+
+unicode:EventB-hangul-decompose-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "HangulDecompose_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals hangulDecomposed exactly when hangulDecomposedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "hangul decompose gluing invariant"@en .
+
+unicode:EventB-hangul-decompose-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulDecompose_flag.bum" ;
+    ebcov:rodinElement "hangulDecomposedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of hangulDecomposed. The variable is not a gUFO class."@en ;
+    rdfs:label "hangul decompose flag"@en .
+
+unicode:EventB-hangul-compose-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "UnicodeHangulCompose.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: carrier set. The encoded character stays distinct from the string."@en ;
+    rdfs:label "hangul-compose character carrier"@en .
+
+unicode:EventB-hangul-compose-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeHangulCompose.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that is rewritten."@en ;
+    rdfs:label "hangul-compose string carrier"@en .
+
+unicode:EventB-hangul-compose-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeHangulCompose.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending hangulComposed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "hangul-compose phase"@en .
+
+unicode:EventB-hangul-compose-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "HangulCompose.bum" ;
+    ebcov:rodinElement "compose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "notBlocked∈BOOL" ;
+    ebcov:guard "notBlocked=TRUE" ;
+    ebcov:action "phase ≔ hangulComposed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: unblocked jamo sequence, after hangulComposed. Section 3.12.3 maps a canonically decomposed Hangul jamo sequence to the equivalent precomposed syllable, unless a non-jamo starter or a combining character blocks the pair. The after-state is the precomposed syllable, not the jamo sequence."@en ;
+    rdfs:label "hangul compose"@en .
+
+unicode:EventB-hangul-compose-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "HangulCompose_flag.bum" ;
+    ebcov:rodinElement "compose" ;
+    ebcov:refines "compose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "source∈Character" ;
+    ebcov:guard "notBlocked∈BOOL" ;
+    ebcov:guard "notBlocked=TRUE" ;
+    ebcov:action "phase ≔ hangulComposed" ;
+    ebcov:action "hangulComposedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: unblocked jamo sequence, after hangulComposed. The concrete event sets hangulComposedFlag as the phase becomes hangulComposed."@en ;
+    rdfs:label "hangul compose refinement"@en .
+
+unicode:EventB-hangul-compose-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rodinComponent "HangulCompose_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals hangulComposed exactly when hangulComposedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "hangul compose gluing invariant"@en .
+
+unicode:EventB-hangul-compose-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulCompose_flag.bum" ;
+    ebcov:rodinElement "hangulComposedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of hangulComposed. The variable is not a gUFO class."@en ;
+    rdfs:label "hangul compose flag"@en .
+
+unicode:EventB-normalize-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm> ;
+    ebcov:rodinComponent "UnicodeNormalize.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm; class: Classification; claim: enumeration. The set copies nfd, nfc, nfkd, and nfkc and no fifth form."@en ;
+    rdfs:label "normalize form carrier"@en .
+
+unicode:EventB-normalize-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeNormalize.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string stays distinct from the normalization form."@en ;
+    rdfs:label "normalize string carrier"@en .
+
+unicode:EventB-normalize-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeNormalize.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending normalized. The constants pending and normalized are machine state, not a gUFO class."@en ;
+    rdfs:label "normalize phase"@en .
+
+unicode:EventB-normalize-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm> ;
+    ebcov:rodinComponent "Normalize.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "form∈Form" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm; class: Transition; claim: a chosen form, after normalized. Definitions D118 through D121 take a coded character sequence to NFD, NFKD, NFC, or NFKC. Section 3.11.3 says the domain includes noncharacters and reserved code points. Clause C13 requires a process that purports to produce a form to follow those definitions. The conformance test of clause C15 is a different sentence. Canonical ordering of coexisting marks is a shape, not this after-state."@en ;
+    rdfs:label "normalization"@en .
+
+unicode:EventB-normalize-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm> ;
+    ebcov:rodinComponent "Normalize_flag.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "form∈Form" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:action "normalizedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm; class: Transition; claim: a chosen form, after normalized. The concrete event sets normalizedFlag as the phase becomes normalized."@en ;
+    rdfs:label "normalization refinement"@en .
+
+unicode:EventB-normalize-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm> ;
+    ebcov:rodinComponent "Normalize_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals normalized exactly when normalizedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "normalization gluing invariant"@en .
+
+unicode:EventB-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.7" , "3.11.3" , "3.2.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Normalize_flag.bum" ;
+    ebcov:rodinElement "normalizedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of normalized. The variable is not a gUFO class."@en ;
+    rdfs:label "normalization flag"@en .
+
+unicode:EventB-uppercase-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeUppercase.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that the operation rewrites."@en ;
+    rdfs:label "uppercase string carrier"@en .
+
+unicode:EventB-uppercase-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeUppercase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending uppercased. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "uppercase phase"@en .
+
+unicode:EventB-uppercase-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Uppercase.bum" ;
+    ebcov:rodinElement "toUppercase" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ uppercased" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after uppercased. Rule R1 maps each character of the string to its uppercase mapping. The case-mapping rows in the character database are not copied. Titlecase uses word boundaries from another annex and is not this after-state. A tailored mapping has no single result and is not this event."@en ;
+    rdfs:label "uppercase"@en .
+
+unicode:EventB-uppercase-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Uppercase_flag.bum" ;
+    ebcov:rodinElement "toUppercase" ;
+    ebcov:refines "toUppercase" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ uppercased" ;
+    ebcov:action "uppercasedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after uppercased. The concrete event sets uppercasedFlag as the phase becomes uppercased."@en ;
+    rdfs:label "uppercase refinement"@en .
+
+unicode:EventB-uppercase-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Uppercase_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals uppercased exactly when uppercasedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "uppercase gluing invariant"@en .
+
+unicode:EventB-uppercase-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Uppercase_flag.bum" ;
+    ebcov:rodinElement "uppercasedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of uppercased. The variable is not a gUFO class."@en ;
+    rdfs:label "uppercase flag"@en .
+
+unicode:EventB-lowercase-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeLowercase.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that the operation rewrites."@en ;
+    rdfs:label "lowercase string carrier"@en .
+
+unicode:EventB-lowercase-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeLowercase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending lowercased. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "lowercase phase"@en .
+
+unicode:EventB-lowercase-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Lowercase.bum" ;
+    ebcov:rodinElement "toLowercase" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ lowercased" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after lowercased. Rule R2 maps each character of the string to its lowercase mapping. The case-mapping rows are not copied. The after-state is not uppercase and not titlecase."@en ;
+    rdfs:label "lowercase"@en .
+
+unicode:EventB-lowercase-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Lowercase_flag.bum" ;
+    ebcov:rodinElement "toLowercase" ;
+    ebcov:refines "toLowercase" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ lowercased" ;
+    ebcov:action "lowercasedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after lowercased. The concrete event sets lowercasedFlag as the phase becomes lowercased."@en ;
+    rdfs:label "lowercase refinement"@en .
+
+unicode:EventB-lowercase-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Lowercase_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals lowercased exactly when lowercasedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "lowercase gluing invariant"@en .
+
+unicode:EventB-lowercase-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Lowercase_flag.bum" ;
+    ebcov:rodinElement "lowercasedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of lowercased. The variable is not a gUFO class."@en ;
+    rdfs:label "lowercase flag"@en .
+
+unicode:EventB-casefold-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeCasefold.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that the operation rewrites."@en ;
+    rdfs:label "casefold string carrier"@en .
+
+unicode:EventB-casefold-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeCasefold.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending casefolded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "casefold phase"@en .
+
+unicode:EventB-casefold-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Casefold.bum" ;
+    ebcov:rodinElement "toCasefold" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ casefolded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after casefolded. Rule R4 maps each character to its case folding. The folding does not preserve a normalization form, and that loss is not a second after-state of this event. The folding rows are not copied."@en ;
+    rdfs:label "casefold"@en .
+
+unicode:EventB-casefold-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Casefold_flag.bum" ;
+    ebcov:rodinElement "toCasefold" ;
+    ebcov:refines "toCasefold" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ casefolded" ;
+    ebcov:action "casefoldedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after casefolded. The concrete event sets casefoldedFlag as the phase becomes casefolded."@en ;
+    rdfs:label "casefold refinement"@en .
+
+unicode:EventB-casefold-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Casefold_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals casefolded exactly when casefoldedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "casefold gluing invariant"@en .
+
+unicode:EventB-casefold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Casefold_flag.bum" ;
+    ebcov:rodinElement "casefoldedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of casefolded. The variable is not a gUFO class."@en ;
+    rdfs:label "casefold flag"@en .
+
+unicode:EventB-nfkc-casefold-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodeNfkcCasefold.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The string that the operation rewrites."@en ;
+    rdfs:label "nfkc-casefold string carrier"@en .
+
+unicode:EventB-nfkc-casefold-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeNfkcCasefold.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending nfkcCasefolded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "nfkc-casefold phase"@en .
+
+unicode:EventB-nfkc-casefold-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "NfkcCasefold.bum" ;
+    ebcov:rodinElement "toNfkcCasefold" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ nfkcCasefolded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after nfkcCasefolded. Rule R5 maps each character through NFKC_Casefold and then normalizes the result to NFC. That after-state is not plain case folding and not normalization alone. The derived property rows are not copied."@en ;
+    rdfs:label "nfkc casefold"@en .
+
+unicode:EventB-nfkc-casefold-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "NfkcCasefold_flag.bum" ;
+    ebcov:rodinElement "toNfkcCasefold" ;
+    ebcov:refines "toNfkcCasefold" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:action "phase ≔ nfkcCasefolded" ;
+    ebcov:action "nfkcCasefoldedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: pending, after nfkcCasefolded. The concrete event sets nfkcCasefoldedFlag as the phase becomes nfkcCasefolded."@en ;
+    rdfs:label "nfkc casefold refinement"@en .
+
+unicode:EventB-nfkc-casefold-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "NfkcCasefold_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals nfkcCasefolded exactly when nfkcCasefoldedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "nfkc casefold gluing invariant"@en .
+
+unicode:EventB-nfkc-casefold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NfkcCasefold_flag.bum" ;
+    ebcov:rodinElement "nfkcCasefoldedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of nfkcCasefolded. The variable is not a gUFO class."@en ;
+    rdfs:label "nfkc casefold flag"@en .
+
+unicode:EventB-decode-unit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit> ;
+    ebcov:rodinComponent "UnicodeDecode.buc" ;
+    ebcov:rodinElement "Unit" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit; class: Classification; claim: carrier set. The code unit stays distinct from the scalar value."@en ;
+    rdfs:label "decode unit carrier"@en .
+
+unicode:EventB-decode-scalar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeScalarValue> ;
+    ebcov:rodinComponent "UnicodeDecode.buc" ;
+    ebcov:rodinElement "Scalar" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeScalarValue; class: Classification; claim: carrier set. The scalar value that a well-formed sequence denotes."@en ;
+    rdfs:label "decode scalar carrier"@en .
+
+unicode:EventB-decode-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodeDecode.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending decoded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "decode phase"@en .
+
+unicode:EventB-decode-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit> ;
+    ebcov:rodinComponent "Decode.bum" ;
+    ebcov:rodinElement "decode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈Unit" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=TRUE" ;
+    ebcov:action "phase ≔ decoded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit; class: Transition; claim: well-formed, after decoded. Clause C8 interprets a code unit sequence as the corresponding code point sequence. Clause C10 disables that reading for an ill-formed sequence, and clause C9 forbids emitting an ill-formed sequence. The code unit and the scalar value stay distinct. The bit tables remain the definitions of the forms."@en ;
+    rdfs:label "decode code units"@en .
+
+unicode:EventB-decode-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit> ;
+    ebcov:rodinComponent "Decode_flag.bum" ;
+    ebcov:rodinElement "decode" ;
+    ebcov:refines "decode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈Unit" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=TRUE" ;
+    ebcov:action "phase ≔ decoded" ;
+    ebcov:action "decodedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit; class: Transition; claim: well-formed, after decoded. The concrete event sets decodedFlag as the phase becomes decoded."@en ;
+    rdfs:label "decode code units refinement"@en .
+
+unicode:EventB-decode-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodeUnit> ;
+    ebcov:rodinComponent "Decode_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals decoded exactly when decodedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "decode code units gluing invariant"@en .
+
+unicode:EventB-decode-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Decode_flag.bum" ;
+    ebcov:rodinElement "decodedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of decoded. The variable is not a gUFO class."@en ;
+    rdfs:label "decode code units flag"@en .
+
+unicode:EventB-preserve-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" , "2.14.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "UnicodePreserve.buc" ;
+    ebcov:rodinElement "String" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: carrier set. The coded character sequence whose interpretation is kept."@en ;
+    rdfs:label "preserve string carrier"@en .
+
+unicode:EventB-preserve-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" , "2.14.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnicodePreserve.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending equivalent. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "preserve phase"@en .
+
+unicode:EventB-preserve-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" , "2.14.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Preserve.bum" ;
+    ebcov:rodinElement "preserve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "purportsUnmodified∈BOOL" ;
+    ebcov:guard "purportsUnmodified=TRUE" ;
+    ebcov:action "phase ≔ equivalent" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: purports unmodified, after equivalent. Clause C7 allows no change to a valid coded character sequence other than replacement by a canonical-equivalent sequence, when the process purports not to modify the interpretation. Section 2.14.2 states the same after-state for an unsupported character: it is not replaced by a different character. A compatibility-equivalent replacement is not this after-state."@en ;
+    rdfs:label "preserve interpretation"@en .
+
+unicode:EventB-preserve-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" , "2.14.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Preserve_flag.bum" ;
+    ebcov:rodinElement "preserve" ;
+    ebcov:refines "preserve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈String" ;
+    ebcov:guard "purportsUnmodified∈BOOL" ;
+    ebcov:guard "purportsUnmodified=TRUE" ;
+    ebcov:action "phase ≔ equivalent" ;
+    ebcov:action "equivalentFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Transition; claim: purports unmodified, after equivalent. The concrete event sets equivalentFlag as the phase becomes equivalent."@en ;
+    rdfs:label "preserve interpretation refinement"@en .
+
+unicode:EventB-preserve-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" , "2.14.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rodinComponent "Preserve_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals equivalent exactly when equivalentFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "preserve interpretation gluing invariant"@en .
+
+unicode:EventB-preserve-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.3" , "2.14.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Preserve_flag.bum" ;
+    ebcov:rodinElement "equivalentFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of equivalent. The variable is not a gUFO class."@en ;
+    rdfs:label "preserve interpretation flag"@en .
+
+unicode:EventB-text-processes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.1.1 lists roles such as rendering, line breaking, and sorting and fixes no resulting state of a Unicode event."@en ;
+    rdfs:label "text-processes"@en .
+
+unicode:EventB-text-elements a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: disjoint text element and encoded character. Section 2.1.2 distinguishes a text element from the encoded characters that represent it. That distinction has no before and no after."@en ;
+    rdfs:label "text-elements"@en .
+
+unicode:EventB-grapheme-2-1-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax29#. Section 2.1.2 sends grapheme-cluster boundaries to UAX #29. That annex is a citation, and this closure does not import it."@en ;
+    rdfs:label "grapheme-2-1-2"@en .
+
+unicode:EventB-text-process-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.1.3 says no single lexicographic order exists. The section does not choose a sort after-state."@en ;
+    rdfs:label "text-process-encoding"@en .
+
+unicode:EventB-principle-2.2.1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.1 states the universality design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.1"@en .
+
+unicode:EventB-principle-2.2.2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.2 states the efficiency design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.2"@en .
+
+unicode:EventB-principle-2.2.3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.3 states the characters not glyphs design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.3"@en .
+
+unicode:EventB-principle-2.2.4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.4 states the semantics design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.4"@en .
+
+unicode:EventB-principle-2.2.5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.5 states the plain text design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.5"@en .
+
+unicode:EventB-principle-2.2.6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.6 states the logical order design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.6"@en .
+
+unicode:EventB-principle-2.2.7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.7 states the unification design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.7"@en .
+
+unicode:EventB-principle-2.2.9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Section 2.2.9 states the stability design principle. Membership in the ten principles has no before and no after."@en ;
+    rdfs:label "principle-2.2.9"@en .
+
+unicode:EventB-principle-composition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Dynamic composition is one of the ten design principles."@en ;
+    rdfs:label "principle-composition"@en .
+
+unicode:EventB-open-composition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.2.8 says composition of marks is open-ended. The section does not choose one composite as the after-state."@en ;
+    rdfs:label "open-composition"@en .
+
+unicode:EventB-principle-convertibility a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#DesignPrinciple; class: Classification; claim: enumeration. Convertibility is one of the ten design principles."@en ;
+    rdfs:label "principle-convertibility"@en .
+
+unicode:EventB-other-standards a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Section 2.2.10 guarantees convertibility with other base standards. No ontology of those standards is imported, so a character of another standard is not a carrier."@en ;
+    rdfs:label "other-standards"@en .
+
+unicode:EventB-compatibility-variant a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CompatibilityCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CompatibilityCharacter; class: Classification; claim: subclass. A compatibility variant is a compatibility character. That is true of the individuals with no before and no after."@en ;
+    rdfs:label "compatibility-variant"@en .
+
+unicode:EventB-compatibility-decomposable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CompatibilityCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CompatibilityCharacter; class: Classification; claim: functional. Section 2.3.2 defines a compatibility decomposable character by inequality of the two decomposition kinds. The relation is not a phase."@en ;
+    rdfs:label "compatibility-decomposable"@en .
+
+unicode:EventB-compatibility-pairs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. The compatibility mapping pairs are the character database. UAX #44 is not imported."@en ;
+    rdfs:label "compatibility-pairs"@en .
+
+unicode:EventB-codespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4-opening" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CodePoint; class: Classification; claim: functional. Section 2.4 defines a code point, an abstract character, and an encoded character. encodes is a functional link, not a before and an after."@en ;
+    rdfs:label "codespace"@en .
+
+unicode:EventB-code-point-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CodePoint; class: Classification; claim: enumeration. Section 2.4.1 partitions code points into the seven basic types. The partition has no before and no after."@en ;
+    rdfs:label "code-point-types"@en .
+
+unicode:EventB-three-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5-opening" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Classification; claim: enumeration. The three encoding forms are a closed enumeration. That enumeration is not the transformation event."@en ;
+    rdfs:label "three-forms"@en .
+
+unicode:EventB-layout-2.5.1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Shape; claim: order of bits in a UTF-32 code unit. Section 2.5.1 lays out the UTF-32 bit pattern. The units of one character are present together, and the section names no value the layout step produces. The shape is not a phase."@en ;
+    rdfs:label "layout-2.5.1"@en .
+
+unicode:EventB-layout-2.5.2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Shape; claim: order of bits in a UTF-16 code unit. Section 2.5.2 lays out the UTF-16 bit pattern. The units of one character are present together, and the section names no value the layout step produces. The shape is not a phase."@en ;
+    rdfs:label "layout-2.5.2"@en .
+
+unicode:EventB-layout-2.5.3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Shape; claim: order of bits in a UTF-8 code unit. Section 2.5.3 lays out the UTF-8 bit pattern. The units of one character are present together, and the section names no value the layout step produces. The shape is not a phase."@en ;
+    rdfs:label "layout-2.5.3"@en .
+
+unicode:EventB-seven-schemes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme; class: Classification; claim: enumeration. Table 2-4 is the closed enumeration of seven encoding schemes. The enumeration is not the serialization event."@en ;
+    rdfs:label "seven-schemes"@en .
+
+unicode:EventB-unicode-string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: subclass. Section 2.7 defines a Unicode string as an ordered sequence of code units of one width. A string is not required to be well-formed. That is true with no before and no after."@en ;
+    rdfs:label "unicode-string"@en .
+
+unicode:EventB-isolated-surrogate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.7 allows an isolated surrogate to be omitted, replaced by U+FFFD, or to stop processing. The section does not choose one of those after-states."@en ;
+    rdfs:label "isolated-surrogate"@en .
+
+unicode:EventB-string-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Shape; claim: order of code units. The order of code units in one string is a shape of coexisting units. The shape is not a phase."@en ;
+    rdfs:label "string-order"@en .
+
+unicode:EventB-plane-2.8.1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Plane> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Plane; class: Classification; claim: enumeration. Section 2.8.1 places characters on a plane. Plane membership is a functional link with no before and no after."@en ;
+    rdfs:label "plane-2.8.1"@en .
+
+unicode:EventB-plane-2.9.1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Plane> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Plane; class: Classification; claim: enumeration. Section 2.9.1 places characters on a plane. Plane membership is a functional link with no before and no after."@en ;
+    rdfs:label "plane-2.9.1"@en .
+
+unicode:EventB-plane-2.9.2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Plane> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Plane; class: Classification; claim: enumeration. Section 2.9.2 places characters on a plane. Plane membership is a functional link with no before and no after."@en ;
+    rdfs:label "plane-2.9.2"@en .
+
+unicode:EventB-plane-2.9.3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Plane> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Plane; class: Classification; claim: enumeration. Section 2.9.3 places characters on a plane. Plane membership is a functional link with no before and no after."@en ;
+    rdfs:label "plane-2.9.3"@en .
+
+unicode:EventB-plane-2.9.4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Plane> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Plane; class: Classification; claim: enumeration. Section 2.9.4 places characters on a plane. Plane membership is a functional link with no before and no after."@en ;
+    rdfs:label "plane-2.9.4"@en .
+
+unicode:EventB-plane-2.9.5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Plane> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Plane; class: Classification; claim: enumeration. Section 2.9.5 places characters on a plane. Plane membership is a functional link with no before and no after."@en ;
+    rdfs:label "plane-2.9.5"@en .
+
+unicode:EventB-blocks a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 2.8.2 points block names and bounds at the character database. That database is not imported."@en ;
+    rdfs:label "blocks"@en .
+
+unicode:EventB-assignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: functional. Section 2.8.3 says an assigned code point is an encoded character. encodes stays a functional link."@en ;
+    rdfs:label "assignment"@en .
+
+unicode:EventB-writing-direction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax9#. Section 2.10 defers writing direction to UAX #9. That annex is a citation and is not imported."@en ;
+    rdfs:label "writing-direction"@en .
+
+unicode:EventB-combining-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Classification; claim: cardinality. A combining character sequence is one base and zero or more combining characters. That cardinality has no before and no after."@en ;
+    rdfs:label "combining-sequence"@en .
+
+unicode:EventB-mark-order-2-11-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Shape; claim: order of combining marks. Section 2.11.2 orders combining marks that coexist on one base. The shape is not a phase."@en ;
+    rdfs:label "mark-order-2-11-2"@en .
+
+unicode:EventB-ligature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.11.3 describes ligation as a rendering effect and gives the encoded characters no second identity and no single after-state."@en ;
+    rdfs:label "ligature"@en .
+
+unicode:EventB-isolate-mark a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.11.4 gives rendering advice for a nonspacing mark shown alone and names no after-state of the character."@en ;
+    rdfs:label "isolate-mark"@en .
+
+unicode:EventB-grapheme-2-11-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax29#. Section 2.11.5 defers grapheme-cluster boundaries to UAX #29, which is not imported."@en ;
+    rdfs:label "grapheme-2-11-5"@en .
+
+unicode:EventB-normalization-idea a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.12.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm; class: Classification; claim: enumeration. Section 2.12.1 names the four normalization forms. The algorithms that produce them are section 3.11."@en ;
+    rdfs:label "normalization-idea"@en .
+
+unicode:EventB-decomposition-pairs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.12.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 2.12.2 describes decomposition mappings whose pairs are the character database. That database is not imported."@en ;
+    rdfs:label "decomposition-pairs"@en .
+
+unicode:EventB-stable-diacritics a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.12.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 2.12.3 names diacritics that do not decompose. Which characters those are is the character database, which is not imported."@en ;
+    rdfs:label "stable-diacritics"@en .
+
+unicode:EventB-noncharacter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NoncharacterCodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#NoncharacterCodePoint; class: Classification; claim: enumeration. Section 2.13.1 reserves noncharacter code points. That reservation has no before and no after."@en ;
+    rdfs:label "noncharacter"@en .
+
+unicode:EventB-bom-overview a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.13.2 says a byte order mark can reveal byte order and does not choose big-endian or little-endian. Section 3.10 makes that choice."@en ;
+    rdfs:label "bom-overview"@en .
+
+unicode:EventB-layout-controls a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.13.3 defers layout and format controls to another chapter of the standard. This pin states no after-state for them."@en ;
+    rdfs:label "layout-controls"@en .
+
+unicode:EventB-replacement-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Classification; claim: enumeration. U+FFFD is the replacement character. Naming that character is not the substitution event."@en ;
+    rdfs:label "replacement-character"@en .
+
+unicode:EventB-control-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#ControlCodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#ControlCodePoint; class: Classification; claim: enumeration. Section 2.13.5 assigns the legacy control codes to code points. That assignment has no before and no after."@en ;
+    rdfs:label "control-codes"@en .
+
+unicode:EventB-interpret-identity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.14.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#AbstractCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#AbstractCharacter; class: Classification; claim: functional. Section 2.14.1 requires characters to keep the identities this standard gives them. That is true with no before and no after."@en ;
+    rdfs:label "interpret-identity"@en .
+
+unicode:EventB-bidi-display a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.14.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax9#. Section 2.14.1 requires displayed bidirectional text to follow UAX #9. That annex is not imported."@en ;
+    rdfs:label "bidi-display"@en .
+
+unicode:EventB-supported-subset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.14.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.14.3 permits knowing transformations and does not choose one after-state. The examples are the casing and decomposition sentences."@en ;
+    rdfs:label "supported-subset"@en .
+
+unicode:EventB-other-encoding-conversion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.14.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Section 2.14.3 requires accurate conversion with other character encodings. No ontology of those encodings is imported."@en ;
+    rdfs:label "other-encoding-conversion"@en .
+
+unicode:EventB-subset-not-static a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.14.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2.14.4 says a supported subset is not a static set and does not choose one subset."@en ;
+    rdfs:label "subset-not-static"@en .
+
+unicode:EventB-stability-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.1.1 points at the Unicode stability policies. That document is not part of this pin and names no after-state here."@en ;
+    rdfs:label "stability-policy"@en .
+
+unicode:EventB-version-number a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel; class: Classification; claim: functional. Section 3.1.2 describes version numbering of this publication. The version is part of the publication, not a phase."@en ;
+    rdfs:label "version-number"@en .
+
+unicode:EventB-corrigenda a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.1.3 describes errata and corrigenda. No corrigendum after Version 18.0.0 is pinned, so the section names no after-state."@en ;
+    rdfs:label "corrigenda"@en .
+
+unicode:EventB-citation-standard a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel; class: Classification; claim: functional. Section 3.1.4 states how to cite this standard. The citation form is not a phase."@en ;
+    rdfs:label "citation-standard"@en .
+
+unicode:EventB-citation-precision a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel; class: Classification; claim: functional. Section 3.1.5 requires a precise version citation. That requirement has no before and no after."@en ;
+    rdfs:label "citation-precision"@en .
+
+unicode:EventB-property-aliases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.1.6 sends property aliases to the character database. UAX #44 is not imported."@en ;
+    rdfs:label "property-aliases"@en .
+
+unicode:EventB-algorithm-citation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause; class: Classification; claim: functional. Section 3.1.7 states how to cite a Unicode algorithm. The citation form is not a run of the algorithm."@en ;
+    rdfs:label "algorithm-citation"@en .
+
+unicode:EventB-unassigned-interpretation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clauses C1, C2, and C3 forbid interpreting a surrogate, a noncharacter, or an unassigned code point as an abstract character. The interpretation they disable has no single after-state in clause C4, so the prohibition is not a separate machine."@en ;
+    rdfs:label "unassigned-interpretation"@en .
+
+unicode:EventB-interpretation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause C4 says a process that interprets a sequence shall use the character semantics of this standard, and it does not choose one after-state. Clause C5 says a process need not interpret any particular sequence. Clause C6 is the canonical-equivalence relation, which stays in OWL."@en ;
+    rdfs:label "interpretation"@en .
+
+unicode:EventB-canonical-equivalence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: functional. Clause C6 and definition D70 say canonical-equivalent sequences are not distinct interpretations. That relation has no before and no after."@en ;
+    rdfs:label "canonical-equivalence"@en .
+
+unicode:EventB-scheme-byte-order-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: the byte order the scheme specifies. Clause C11 adds no after-state of its own. It cites unicode:EventB-bom-big-event and unicode:EventB-bom-little-event. More than one row matches, so this clause does not pick one."@en ;
+    rdfs:label "scheme-byte-order-rule"@en .
+
+unicode:EventB-bidi-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax9#. Clause C12 requires displayed bidirectional text to follow UAX #9. That annex is not imported."@en ;
+    rdfs:label "bidi-conformance"@en .
+
+unicode:EventB-normalization-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#NormalizationForm; class: Classification; claim: functional. Clause C14 tests whether text is in a normalization form. The test is a predicate of the string, not a phase."@en ;
+    rdfs:label "normalization-test"@en .
+
+unicode:EventB-normalization-conformance-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. Clause C15 requires the results of the UAX #15 conformance test. That annex is a citation and is not imported."@en ;
+    rdfs:label "normalization-conformance-test"@en .
+
+unicode:EventB-normative-references a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause; class: Classification; claim: functional. Clauses C16 and C17 constrain how a higher-level protocol cites the standard and provisional properties. The constraint has no before and no after."@en ;
+    rdfs:label "normative-references"@en .
+
+unicode:EventB-tailoring a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause C19 says a tailored algorithm must be disclosed and does not choose the tailored after-state. Clause C18 is the guard already carried by each algorithm row, not a second machine."@en ;
+    rdfs:label "tailoring"@en .
+
+unicode:EventB-casing-requirement a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause; class: Classification; claim: functional. Clause C20 is the conformance constraint that default casing follow section 3.13. The transitions are the casing rows. The constraint itself has no before and no after."@en ;
+    rdfs:label "casing-requirement"@en .
+
+unicode:EventB-incorporates a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CharacterModel; class: Classification; claim: functional. Section 3.2.11 links this standard to the annexes it incorporates. The link is not an import and not a phase."@en ;
+    rdfs:label "incorporates"@en .
+
+unicode:EventB-annex-algorithms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.11" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax9#. Algorithms defined only in an annex are not carriers. This closure does not import UAX #9, UAX #15, UAX #29, UAX #31, or UAX #41."@en ;
+    rdfs:label "annex-algorithms"@en .
+
+unicode:EventB-semantics-definitions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#ConformanceClause; class: Classification; claim: enumeration. Section 3.3.1 points the conformance vocabulary at the clauses. The list is not a phase."@en ;
+    rdfs:label "semantics-definitions"@en .
+
+unicode:EventB-character-identity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#AbstractCharacter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#AbstractCharacter; class: Classification; claim: functional. Section 3.3.2 fixes character identity and semantics. Those properties have no before and no after."@en ;
+    rdfs:label "character-identity"@en .
+
+unicode:EventB-characters-and-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CodePoint; class: Classification; claim: functional. Section 3.4 defines code points, abstract characters, encoded characters, and blocks. The definitions have no before and no after."@en ;
+    rdfs:label "characters-and-encoding"@en .
+
+unicode:EventB-property-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CharacterProperty> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CharacterProperty; class: Classification; claim: functional. Section 3.5.1 classifies character properties. A property is not a phase."@en ;
+    rdfs:label "property-class"@en .
+
+unicode:EventB-property-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.5.2 assigns property values from the character database, which is not imported."@en ;
+    rdfs:label "property-values"@en .
+
+unicode:EventB-default-property-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.5.3 describes default property values in the character database, which is not imported."@en ;
+    rdfs:label "default-property-values"@en .
+
+unicode:EventB-property-groups a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.5.4 groups properties by their values in the character database and UAX #44, which is not imported."@en ;
+    rdfs:label "property-groups"@en .
+
+unicode:EventB-property-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#PropertyStatus> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#PropertyStatus; class: Classification; claim: enumeration. Section 3.5.5 enumerates normative, informative, contributory, and provisional status. The enumeration has no before and no after."@en ;
+    rdfs:label "property-status"@en .
+
+unicode:EventB-context-dependence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.5.6 describes properties whose values depend on context and names no single context after-state."@en ;
+    rdfs:label "context-dependence"@en .
+
+unicode:EventB-property-stability a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.5.7 discusses stability commitments that live in the stability policy, which is not part of this pin."@en ;
+    rdfs:label "property-stability"@en .
+
+unicode:EventB-derived-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.5.8 distinguishes simple and derived properties. Which properties are derived is the character database, which is not imported."@en ;
+    rdfs:label "derived-properties"@en .
+
+unicode:EventB-aliases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.5.9 sends property aliases to the character database, which is not imported."@en ;
+    rdfs:label "aliases"@en .
+
+unicode:EventB-private-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#PrivateUseCodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#PrivateUseCodePoint; class: Classification; claim: enumeration. Section 3.5.10 reserves private-use code points. Their private meaning is outside this standard and is not a phase."@en ;
+    rdfs:label "private-use"@en .
+
+unicode:EventB-combining-3-6-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Classification; claim: cardinality. Section 3.6.1 defines a combining character sequence. The cardinality has no before and no after."@en ;
+    rdfs:label "combining-3-6-1"@en .
+
+unicode:EventB-combining-order-3-6-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Shape; claim: order of base and marks. The base and the marks of one combining character sequence coexist. Their order is not a phase."@en ;
+    rdfs:label "combining-order-3-6-1"@en .
+
+unicode:EventB-variation-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#VariationSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#VariationSequence; class: Classification; claim: cardinality. A variation sequence is one base and one variation selector. That cardinality has no before and no after."@en ;
+    rdfs:label "variation-sequence"@en .
+
+unicode:EventB-grapheme-3-6-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax29#. Section 3.6.3 defers grapheme-cluster boundaries to UAX #29 and to a character-database property. Neither is imported."@en ;
+    rdfs:label "grapheme-3-6-3"@en .
+
+unicode:EventB-applying-marks a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.6.4 describes rendering of combining marks and names no after-state of the encoded sequence."@en ;
+    rdfs:label "applying-marks"@en .
+
+unicode:EventB-compatibility-reorder a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Shape; claim: order of nonspacing marks. Definition D65 finishes by reordering nonspacing marks that coexist. The shape is not a phase."@en ;
+    rdfs:label "compatibility-reorder"@en .
+
+unicode:EventB-compatibility-pair-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. The compatibility mapping pairs of definition D65 are listed in the character database, which is not imported."@en ;
+    rdfs:label "compatibility-pair-list"@en .
+
+unicode:EventB-canonical-reorder a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Shape; claim: order of nonspacing marks. Definition D68 finishes by reordering nonspacing marks that coexist. The shape is not a phase."@en ;
+    rdfs:label "canonical-reorder"@en .
+
+unicode:EventB-canonical-pair-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. The canonical mapping pairs of definition D68, other than the Hangul arithmetic in section 3.12, are the character database, which is not imported."@en ;
+    rdfs:label "canonical-pair-list"@en .
+
+unicode:EventB-surrogates a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#SurrogateCodePoint> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#SurrogateCodePoint; class: Classification; claim: enumeration. Section 3.8 defines high-surrogate and low-surrogate code points and the surrogate pair. Those definitions have no before and no after."@en ;
+    rdfs:label "surrogates"@en .
+
+unicode:EventB-scalar-and-unit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9-opening" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeScalarValue> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeScalarValue; class: Classification; claim: functional. Definitions D76 through D89 define scalar values, code units, strings, and well-formedness. A well-formed sequence is not a phase."@en ;
+    rdfs:label "scalar-and-unit"@en .
+
+unicode:EventB-ill-formed-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9-opening" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#IllFormedSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#IllFormedSequence; class: Classification; claim: subclass. An ill-formed sequence is the situation class unicode:IllFormedSequence. Naming that situation is not a transition."@en ;
+    rdfs:label "ill-formed-class"@en .
+
+unicode:EventB-table-3.9.1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Shape; claim: order of bits in a UTF-32 code unit. Section 3.9.1 states the UTF-32 bit distribution. The bits of one code unit coexist, and the table names no value a step produces. The shape is not a phase."@en ;
+    rdfs:label "table-3.9.1"@en .
+
+unicode:EventB-table-3.9.2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Shape; claim: order of bits in a UTF-16 code unit. Section 3.9.2 states the UTF-16 bit distribution. The bits of one code unit coexist, and the table names no value a step produces. The shape is not a phase."@en ;
+    rdfs:label "table-3.9.2"@en .
+
+unicode:EventB-table-3.9.3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingForm; class: Shape; claim: order of bits in a UTF-8 code unit. Section 3.9.3 states the UTF-8 bit distribution. The bits of one code unit coexist, and the table names no value a step produces. The shape is not a phase."@en ;
+    rdfs:label "table-3.9.3"@en .
+
+unicode:EventB-conversion-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.9.5 says an ill-formed subsequence may be one error or several errors and does not otherwise constrain the recovery. The section does not choose one after-state."@en ;
+    rdfs:label "conversion-error"@en .
+
+unicode:EventB-fffd-practice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.9.6 describes substituting U+FFFD for a maximal subpart and says the standard does not require that practice. It is not the single after-state of a conversion."@en ;
+    rdfs:label "fffd-practice"@en .
+
+unicode:EventB-scheme-definitions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodingScheme; class: Classification; claim: enumeration. Definitions D94 through D101 enumerate the seven schemes and the fixed byte order of the BE and LE schemes. Those facts have no before and no after."@en ;
+    rdfs:label "scheme-definitions"@en .
+
+unicode:EventB-utf8-signature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.10 says the standard does not recommend for or against an initial UTF-8 signature. The section does not choose whether the signature is present."@en ;
+    rdfs:label "utf8-signature"@en .
+
+unicode:EventB-normalization-stability a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.11.1 sends normalization stability to the stability policy and to UAX #15. This pin does not choose an after-state for a future version."@en ;
+    rdfs:label "normalization-stability"@en .
+
+unicode:EventB-combining-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Definition D104 takes combining classes from the character database. That database is not imported."@en ;
+    rdfs:label "combining-class"@en .
+
+unicode:EventB-starter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Starter> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Starter; class: Classification; claim: functional. Definition D107 says a starter is a code point whose combining class is zero. That is true with no before and no after."@en ;
+    rdfs:label "starter"@en .
+
+unicode:EventB-canonical-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#CombiningCharacterSequence; class: Shape; claim: order of a reorderable pair. Definition D109 exchanges coexisting marks in a reorderable pair until none remain. The marks are present before and after. The shape is not a phase."@en ;
+    rdfs:label "canonical-order"@en .
+
+unicode:EventB-composition-exclusion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Definitions D112 through D114 take composition exclusions and primary composites from the character database, which is not imported. The replacement step is the compose event, not this list."@en ;
+    rdfs:label "composition-exclusion"@en .
+
+unicode:EventB-jamo-definitions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.12.1 defines leading consonants, vowels, and trailing consonants by Hangul_Syllable_Type in the character database, which is not imported."@en ;
+    rdfs:label "jamo-definitions"@en .
+
+unicode:EventB-hangul-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.12.4 builds a syllable name from Jamo_Short_Name values in the character database, which is not imported."@en ;
+    rdfs:label "hangul-name"@en .
+
+unicode:EventB-hangul-sample a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#EncodedCharacter; class: Transition; claim: the Hangul algorithms already stated. Section 3.12.5 adds no after-state of its own. It cites unicode:EventB-hangul-decompose-event and unicode:EventB-hangul-compose-event. More than one row matches, so this clause does not pick one."@en ;
+    rdfs:label "hangul-sample"@en .
+
+unicode:EventB-case-definitions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax44#. Section 3.13.1 defines cased characters, case-ignorable characters, and the full case mappings from the character database, which is not imported."@en ;
+    rdfs:label "case-definitions"@en .
+
+unicode:EventB-titlecase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax29#. Rule R3 finds word boundaries according to UAX #29 before it applies a titlecase mapping. That annex is not imported, so the boundary is not a carrier."@en ;
+    rdfs:label "titlecase"@en .
+
+unicode:EventB-casing-tailor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3.13.2 says default casing may be tailored and does not choose the tailored after-state."@en ;
+    rdfs:label "casing-tailor"@en .
+
+unicode:EventB-case-detection a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: functional. Definitions D139 through D143 are predicates of a string. They name no before and no after."@en ;
+    rdfs:label "case-detection"@en .
+
+unicode:EventB-caseless-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#UnicodeString; class: Classification; claim: functional. Definitions D144 and D145 define caseless match as equality of case-folded strings. The relation has no before and no after."@en ;
+    rdfs:label "caseless-match"@en .

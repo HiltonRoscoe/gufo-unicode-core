@@ -1,0 +1,27 @@
+machine HangulDecompose /* Abstract machine. Section 3.12.2 maps a precomposed Hangul syllable to its full canonical jamo sequence. The index arithmetic is the method. This after-state is that the syllable has been replaced by that sequence. The arithmetic operators are not a Camille formula of this row. */
+
+sees UnicodeHangulDecompose
+
+variables
+  phase /* Current mapping phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event decompose /* The character and the string stay distinct. Mapping tables are not copied. */
+  any source text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_char source∈Character
+  then
+  @act_phase phase ≔ hangulDecomposed
+  end
+
+end

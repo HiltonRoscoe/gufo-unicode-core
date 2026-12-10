@@ -1,0 +1,34 @@
+machine Casefold_flag /* Superposition. casefoldedFlag records that the operation has run. */
+
+refines Casefold
+
+sees UnicodeCasefold
+
+variables
+  phase /* Current operation phase. */
+  casefoldedFlag /* The operation has run. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag casefoldedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=casefolded⇔casefoldedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag casefoldedFlag ≔ FALSE
+  end
+
+  event toCasefold /* Same guards. Sets the flag as the phase changes. */
+  refines toCasefold
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ casefolded
+  @act_flag casefoldedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,26 @@
+machine Casefold /* Rule R4 maps each character to its case folding. The folding does not preserve a normalization form, and that loss is not a second after-state of this event. The folding rows are not copied. */
+
+sees UnicodeCasefold
+
+variables
+  phase /* Current operation phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event toCasefold /* The string is not identified with the mapping table. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ casefolded
+  end
+
+end

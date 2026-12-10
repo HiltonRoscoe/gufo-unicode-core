@@ -1,0 +1,27 @@
+machine Normalize /* Abstract machine for D118 through D121. The chosen form is a parameter. Clause C13 requires the result to follow section 3.11. */
+
+sees UnicodeNormalize
+
+variables
+  phase /* Current normalization phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event normalize /* The string is in the chosen form. The form is not the string. Clause C13 is this event, not a second subject. */
+  any form text
+  where
+  @grd_phase phase=pending
+  @grd_form form∈Form
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ normalized
+  end
+
+end

@@ -1,0 +1,37 @@
+machine HangulCompose_flag /* Superposition. hangulComposedFlag records that the mapping has been applied. */
+
+refines HangulCompose
+
+sees UnicodeHangulCompose
+
+variables
+  phase /* Current mapping phase. */
+  hangulComposedFlag /* The mapping has been applied. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag hangulComposedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=hangulComposed⇔hangulComposedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag hangulComposedFlag ≔ FALSE
+  end
+
+  event compose /* Same guards. Sets the flag as the phase changes. */
+  refines compose
+  any source text notBlocked
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_char source∈Character
+  @grd_notBlocked_type notBlocked∈BOOL
+  @grd_notBlocked notBlocked=TRUE
+  then
+  @act_phase phase ≔ hangulComposed
+  @act_flag hangulComposedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,29 @@
+machine FormTransform /* Abstract machine for section 2.5. One encoding form is transformed into either of the other two without loss of data. */
+
+sees UnicodeFormTransform
+
+variables
+  phase /* Current transformation phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event transform /* The string is in the target form. The source and the target stay distinct, and neither is the string. */
+  any source target text
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Form
+  @grd_target target∈Form
+  @grd_text text∈String
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ converted
+  end
+
+end

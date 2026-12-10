@@ -1,0 +1,26 @@
+machine Uppercase /* Rule R1 maps each character of the string to its uppercase mapping. The case-mapping rows in the character database are not copied. Titlecase uses word boundaries from another annex and is not this after-state. A tailored mapping has no single result and is not this event. */
+
+sees UnicodeUppercase
+
+variables
+  phase /* Current operation phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event toUppercase /* The string is not identified with the mapping table. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ uppercased
+  end
+
+end

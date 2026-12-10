@@ -1,0 +1,29 @@
+machine Serialize /* Abstract machine for section 2.6. Byte serialization writes code units into a well-defined byte sequence so the numeric values can be reconstructed. */
+
+sees UnicodeSerialize
+
+variables
+  phase /* Current serialization phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event serialize /* The string has a byte serialization of the target scheme. The scheme is not the string. */
+  any source target text
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Scheme
+  @grd_target target∈Scheme
+  @grd_text text∈String
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ serialized
+  end
+
+end
