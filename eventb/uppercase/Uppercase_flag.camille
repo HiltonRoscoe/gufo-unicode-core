@@ -1,0 +1,34 @@
+machine Uppercase_flag /* Superposition. uppercasedFlag records that the operation has run. */
+
+refines Uppercase
+
+sees UnicodeUppercase
+
+variables
+  phase /* Current operation phase. */
+  uppercasedFlag /* The operation has run. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag uppercasedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=uppercased⇔uppercasedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag uppercasedFlag ≔ FALSE
+  end
+
+  event toUppercase /* Same guards. Sets the flag as the phase changes. */
+  refines toUppercase
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  then
+  @act_phase phase ≔ uppercased
+  @act_flag uppercasedFlag ≔ TRUE
+  end
+
+end

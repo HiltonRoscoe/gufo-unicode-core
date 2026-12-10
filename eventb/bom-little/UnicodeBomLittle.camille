@@ -1,0 +1,20 @@
+context UnicodeBomLittle /* Carriers for the little-endian outcome of the UTF-16 and UTF-32 schemes in section 3.10. Endianness copies both byte orders. */
+
+sets
+  Unmarked /* unicode:utf16Scheme and unicode:utf32Scheme. */
+  Endianness /* unicode:bigEndian and unicode:littleEndian. */
+  Phase /* pending or littleEndian. */
+
+constants
+  utf16Scheme /* The UTF-16 encoding scheme. */
+  utf32Scheme /* The UTF-32 encoding scheme. */
+  bigEndian /* Big-endian byte order. Copied so the enumeration is complete. */
+  littleEndian /* Little-endian byte order. */
+  pending /* The byte order has not been distinguished. */
+
+axioms
+  @unmarked partition(Unmarked,{utf16Scheme},{utf32Scheme}) /* The two unmarked wide schemes. */
+  @endian partition(Endianness,{bigEndian},{littleEndian}) /* Both byte orders, and no other. */
+  @phases partition(Phase,{pending},{littleEndian}) /* Before the mark is read, or little-endian afterwards. */
+
+end

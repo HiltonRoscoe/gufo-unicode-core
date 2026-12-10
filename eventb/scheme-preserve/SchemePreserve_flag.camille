@@ -1,0 +1,37 @@
+machine SchemePreserve_flag /* Superposition. equivalentFlag records that the interpretation was kept. */
+
+refines SchemePreserve
+
+sees UnicodeSchemePreserve
+
+variables
+  phase /* Whether the interpretation has been kept. */
+  equivalentFlag /* The interpretation is unchanged. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag equivalentFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=equivalent⇔equivalentFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag equivalentFlag ≔ FALSE
+  end
+
+  event preserve /* Same guards. Sets the flag as the phase becomes equivalent. */
+  refines preserve
+  any source target text
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Scheme
+  @grd_target target∈Scheme
+  @grd_text text∈String
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ equivalent
+  @act_flag equivalentFlag ≔ TRUE
+  end
+
+end

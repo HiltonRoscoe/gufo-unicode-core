@@ -1,0 +1,37 @@
+machine FormTransform_flag /* Superposition. convertedFlag is the machine view of a completed lossless transformation. The gluing invariant is phase = converted exactly when convertedFlag is TRUE. */
+
+refines FormTransform
+
+sees UnicodeFormTransform
+
+variables
+  phase /* Current transformation phase. */
+  convertedFlag /* The string is in the target encoding form. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag convertedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=converted⇔convertedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag convertedFlag ≔ FALSE
+  end
+
+  event transform /* Same guards as the abstract event. Sets the flag as the phase becomes converted. */
+  refines transform
+  any source target text
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Form
+  @grd_target target∈Form
+  @grd_text text∈String
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ converted
+  @act_flag convertedFlag ≔ TRUE
+  end
+
+end

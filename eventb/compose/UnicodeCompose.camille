@@ -1,0 +1,15 @@
+context UnicodeCompose /* Carriers for definition D117. Character is unicode:EncodedCharacter. */
+
+sets
+  Character /* Individuals of unicode:EncodedCharacter. The character is not the string. */
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or composed. Not an OWL class. */
+
+constants
+  pending /* The mapping has not been applied. */
+  composed /* The mapping has been applied. */
+
+axioms
+  @phases partition(Phase,{pending},{composed}) /* The two phases are distinct and exhaust Phase. */
+
+end

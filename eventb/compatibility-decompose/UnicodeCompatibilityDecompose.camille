@@ -1,0 +1,15 @@
+context UnicodeCompatibilityDecompose /* Carriers for definition D65. Character is unicode:EncodedCharacter. */
+
+sets
+  Character /* Individuals of unicode:EncodedCharacter. The character is not the string. */
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or compatibilityDecomposed. Not an OWL class. */
+
+constants
+  pending /* The mapping has not been applied. */
+  compatibilityDecomposed /* The mapping has been applied. */
+
+axioms
+  @phases partition(Phase,{pending},{compatibilityDecomposed}) /* The two phases are distinct and exhaust Phase. */
+
+end

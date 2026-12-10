@@ -1,0 +1,14 @@
+context UnicodePreserve /* Carriers for clause C7. The string is unicode:UnicodeString. Canonical equivalence is not a second string class. */
+
+sets
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or equivalent. Not an OWL class. */
+
+constants
+  pending /* The process has not committed to leaving the interpretation unchanged. */
+  equivalent /* The only change is a canonical-equivalent replacement, or there is no change. */
+
+axioms
+  @phases partition(Phase,{pending},{equivalent}) /* The two phases are distinct and exhaust Phase. */
+
+end

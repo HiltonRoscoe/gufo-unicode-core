@@ -1,0 +1,15 @@
+context UnicodeSchemePreserve /* Carriers for the scheme-conversion warning in section 3.10. The string is unicode:UnicodeString. A scheme change must not retarget U+FEFF. */
+
+sets
+  Scheme /* Individuals of unicode:EncodingScheme. */
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or equivalent. Not an OWL class. */
+
+constants
+  pending /* The scheme conversion has not been checked. */
+  equivalent /* The interpretation of the text is unchanged. */
+
+axioms
+  @phases partition(Phase,{pending},{equivalent}) /* The two phases are distinct and exhaust Phase. */
+
+end

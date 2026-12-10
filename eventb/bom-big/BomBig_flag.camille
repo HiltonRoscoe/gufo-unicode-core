@@ -1,0 +1,36 @@
+machine BomBig_flag /* Superposition. bigEndianFlag records that the byte order is big-endian. */
+
+refines BomBig
+
+sees UnicodeBomBig
+
+variables
+  phase /* pending, or big-endian after the mark is read. */
+  bigEndianFlag /* The byte order is big-endian. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag bigEndianFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=bigEndian⇔bigEndianFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag bigEndianFlag ≔ FALSE
+  end
+
+  event distinguish /* Same guards. Sets the flag as the phase becomes bigEndian. */
+  refines distinguish
+  any scheme feffOrAbsent
+  where
+  @grd_phase phase=pending
+  @grd_scheme scheme∈Unmarked
+  @grd_mark_type feffOrAbsent∈BOOL
+  @grd_mark feffOrAbsent=TRUE
+  then
+  @act_phase phase ≔ bigEndian
+  @act_flag bigEndianFlag ≔ TRUE
+  end
+
+end

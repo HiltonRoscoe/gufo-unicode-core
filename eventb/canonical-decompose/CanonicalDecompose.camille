@@ -1,0 +1,29 @@
+machine CanonicalDecompose /* Abstract machine. Definition D68 replaces a character by the recursive canonical mappings, including the Hangul mappings of section 3.12, until no character can be decomposed further. The mapping pairs in the character database are not copied. Reordering the marks is a separate shape. */
+
+sees UnicodeCanonicalDecompose
+
+variables
+  phase /* Current mapping phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event decompose /* The character and the string stay distinct. Mapping tables are not copied. */
+  any source text mappingGiven
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_char source∈Character
+  @grd_mappingGiven_type mappingGiven∈BOOL
+  @grd_mappingGiven mappingGiven=TRUE
+  then
+  @act_phase phase ≔ canonicallyDecomposed
+  end
+
+end

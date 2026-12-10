@@ -1,0 +1,39 @@
+machine FormConversion_flag /* Superposition. convertedFlag records that the conversion reached the other form. The gluing invariant is phase = converted exactly when convertedFlag is TRUE. */
+
+refines FormConversion
+
+sees UnicodeFormConversion
+
+variables
+  phase /* Current conversion phase. */
+  convertedFlag /* The conversion has produced the other form. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag convertedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=converted⇔convertedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag convertedFlag ≔ FALSE
+  end
+
+  event convert /* Same guards as the abstract event, including the well-formed guard. */
+  refines convert
+  any source target text wellFormed
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Form
+  @grd_target target∈Form
+  @grd_text text∈String
+  @grd_other source≠target
+  @grd_well_type wellFormed∈BOOL
+  @grd_well wellFormed=TRUE
+  then
+  @act_phase phase ≔ converted
+  @act_flag convertedFlag ≔ TRUE
+  end
+
+end

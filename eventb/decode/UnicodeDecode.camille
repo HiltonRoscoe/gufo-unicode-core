@@ -1,0 +1,15 @@
+context UnicodeDecode /* Carriers for clause C8. Unit is unicode:CodeUnit. Scalar is unicode:UnicodeScalarValue. The unit is not the scalar. */
+
+sets
+  Unit /* Individuals of unicode:CodeUnit. */
+  Scalar /* Individuals of unicode:UnicodeScalarValue. The scalar is not the code unit. */
+  Phase /* pending or decoded. Not an OWL class. */
+
+constants
+  pending /* The code unit sequence has not been interpreted. */
+  decoded /* The sequence has been read as scalar values. */
+
+axioms
+  @phases partition(Phase,{pending},{decoded}) /* The two phases are distinct and exhaust Phase. */
+
+end

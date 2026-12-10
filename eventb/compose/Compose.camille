@@ -1,0 +1,31 @@
+machine Compose /* Abstract machine. Definition D117 replaces a starter by the primary composite of a non-blocked pair and deletes the following character. The primary-composite list is computed from the character database and is not copied. The starter and the composite stay encoded characters. */
+
+sees UnicodeCompose
+
+variables
+  phase /* Current mapping phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event compose /* The character and the string stay distinct. Mapping tables are not copied. */
+  any source text notBlocked primaryGiven
+  where
+  @grd_phase phase=pending
+  @grd_text text∈String
+  @grd_char source∈Character
+  @grd_notBlocked_type notBlocked∈BOOL
+  @grd_notBlocked notBlocked=TRUE
+  @grd_primaryGiven_type primaryGiven∈BOOL
+  @grd_primaryGiven primaryGiven=TRUE
+  then
+  @act_phase phase ≔ composed
+  end
+
+end

@@ -1,0 +1,15 @@
+context UnicodeFormConversion /* Carriers for definition D93. Form is unicode:EncodingForm. The string is unicode:UnicodeString. Phase is machine state. The character-model module does not import this file. */
+
+sets
+  Form /* Individuals of unicode:EncodingForm. */
+  String /* Individuals of unicode:UnicodeString. The string is not the form. */
+  Phase /* pending or converted. Not an OWL class. */
+
+constants
+  pending /* The conversion has not run. */
+  converted /* The output is the other form's code unit sequence. */
+
+axioms
+  @phases partition(Phase,{pending},{converted}) /* The two phases are distinct and exhaust Phase. */
+
+end

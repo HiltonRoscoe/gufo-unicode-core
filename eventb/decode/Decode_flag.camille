@@ -1,0 +1,36 @@
+machine Decode_flag /* Superposition. decodedFlag records that the scalar values have been read. */
+
+refines Decode
+
+sees UnicodeDecode
+
+variables
+  phase /* Current decode phase. */
+  decodedFlag /* The code units have been read as scalar values. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag decodedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=decoded⇔decodedFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag decodedFlag ≔ FALSE
+  end
+
+  event decode /* Same guards. Sets the flag as the phase becomes decoded. */
+  refines decode
+  any text wellFormed
+  where
+  @grd_phase phase=pending
+  @grd_text text∈Unit
+  @grd_well_type wellFormed∈BOOL
+  @grd_well wellFormed=TRUE
+  then
+  @act_phase phase ≔ decoded
+  @act_flag decodedFlag ≔ TRUE
+  end
+
+end

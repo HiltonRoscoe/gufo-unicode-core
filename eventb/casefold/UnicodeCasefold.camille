@@ -1,0 +1,14 @@
+context UnicodeCasefold /* Carriers for rule R4 of section 3.13.3. The string is unicode:UnicodeString. */
+
+sets
+  String /* Individuals of unicode:UnicodeString. */
+  Phase /* pending or casefolded. Not an OWL class. */
+
+constants
+  pending /* The operation has not run. */
+  casefolded /* The operation has run. */
+
+axioms
+  @phases partition(Phase,{pending},{casefolded}) /* The two phases are distinct and exhaust Phase. */
+
+end

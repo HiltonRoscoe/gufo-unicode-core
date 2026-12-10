@@ -1,0 +1,15 @@
+context UnicodeFormTransform /* Carriers for section 2.5. Form is unicode:EncodingForm. The string is unicode:UnicodeString. Phase is machine state and is not a gUFO class. The character-model module does not import this file. */
+
+sets
+  Form /* Individuals of unicode:EncodingForm. The three forms stay one carrier. */
+  String /* Individuals of unicode:UnicodeString. The string is not the form. */
+  Phase /* pending or converted. Not an OWL class. */
+
+constants
+  pending /* The string has not been transformed. */
+  converted /* The string is in the target encoding form. */
+
+axioms
+  @phases partition(Phase,{pending},{converted}) /* The two phases are distinct and exhaust Phase. */
+
+end

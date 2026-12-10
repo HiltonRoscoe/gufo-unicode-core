@@ -1,0 +1,36 @@
+machine BomLittle_flag /* Superposition. littleEndianFlag records that the byte order is little-endian. */
+
+refines BomLittle
+
+sees UnicodeBomLittle
+
+variables
+  phase /* pending, or little-endian after the reversed mark is read. */
+  littleEndianFlag /* The byte order is little-endian. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+  @typing_flag littleEndianFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=littleEndian⇔littleEndianFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The flag is false until the event. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag littleEndianFlag ≔ FALSE
+  end
+
+  event distinguish /* Same guards. Sets the flag as the phase becomes littleEndian. */
+  refines distinguish
+  any scheme fffe
+  where
+  @grd_phase phase=pending
+  @grd_scheme scheme∈Unmarked
+  @grd_mark_type fffe∈BOOL
+  @grd_mark fffe=TRUE
+  then
+  @act_phase phase ≔ littleEndian
+  @act_flag littleEndianFlag ≔ TRUE
+  end
+
+end

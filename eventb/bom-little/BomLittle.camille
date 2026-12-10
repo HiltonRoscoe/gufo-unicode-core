@@ -1,0 +1,28 @@
+machine BomLittle /* Abstract machine for the little-endian outcome. An initial byte-reversed U+FEFF selects little-endian order. */
+
+sees UnicodeBomLittle
+
+variables
+  phase /* pending, or little-endian after the reversed mark is read. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event distinguish /* The reversed mark is the guard. The scheme is not the byte order. */
+  any scheme fffe
+  where
+  @grd_phase phase=pending
+  @grd_scheme scheme∈Unmarked
+  @grd_mark_type fffe∈BOOL
+  @grd_mark fffe=TRUE
+  then
+  @act_phase phase ≔ littleEndian
+  end
+
+end

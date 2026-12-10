@@ -1,0 +1,29 @@
+machine SchemePreserve /* Abstract machine for the section 3.10 warning. Converting a byte order mark between schemes must not change the interpretation of U+FEFF. */
+
+sees UnicodeSchemePreserve
+
+variables
+  phase /* Whether the interpretation has been kept. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event preserve /* The interpretation stays equivalent. The schemes stay distinct from the string. */
+  any source target text
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Scheme
+  @grd_target target∈Scheme
+  @grd_text text∈String
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ equivalent
+  end
+
+end

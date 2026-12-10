@@ -1,0 +1,28 @@
+machine Decode /* Abstract machine for clause C8. A code unit sequence that purports to be in a Unicode encoding form is interpreted as the corresponding scalar values only when it is well-formed. */
+
+sees UnicodeDecode
+
+variables
+  phase /* Current decode phase. */
+
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state. */
+
+events
+  event INITIALISATION /* The transition has not occurred. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event decode /* Clauses C9 and C10 are the well-formed guard. IllFormedSequence is not the subject. */
+  any text wellFormed
+  where
+  @grd_phase phase=pending
+  @grd_text text∈Unit
+  @grd_well_type wellFormed∈BOOL
+  @grd_well wellFormed=TRUE
+  then
+  @act_phase phase ≔ decoded
+  end
+
+end
