@@ -5,13 +5,13 @@ refines BomBig
 sees UnicodeBomBig
 
 variables
-  phase /* pending, or big-endian after the mark is read. */
+  phase /* pending, or selected after the mark is read. */
   bigEndianFlag /* The byte order is big-endian. Not a new OWL class. */
 
 invariants
   @typing_phase phase∈Phase /* The phase is pending or the after-state. */
   @typing_flag bigEndianFlag∈BOOL /* The flag is Boolean. */
-  @glue phase=bigEndian⇔bigEndianFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+  @glue phase=selected⇔bigEndianFlag=TRUE /* Gluing invariant. The after-state is exactly the flag. */
 
 events
   event INITIALISATION /* The flag is false until the event. */
@@ -20,16 +20,18 @@ events
   @init_flag bigEndianFlag ≔ FALSE
   end
 
-  event distinguish /* Same guards. Sets the flag as the phase becomes bigEndian. */
+  event distinguish /* Same guards. Sets the flag as the phase becomes selected. */
   refines distinguish
-  any scheme feffOrAbsent
+  any scheme order feffOrAbsent
   where
   @grd_phase phase=pending
   @grd_scheme scheme∈Unmarked
+  @grd_order order∈Endianness
+  @grd_big order=bigEndian
   @grd_mark_type feffOrAbsent∈BOOL
   @grd_mark feffOrAbsent=TRUE
   then
-  @act_phase phase ≔ bigEndian
+  @act_phase phase ≔ selected
   @act_flag bigEndianFlag ≔ TRUE
   end
 

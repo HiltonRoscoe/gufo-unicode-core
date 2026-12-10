@@ -1,9 +1,9 @@
-machine BomBig /* Abstract machine for the big-endian outcome of the UTF-16 and UTF-32 schemes. An initial U+FEFF, or no byte order mark and no higher-level protocol, selects big-endian. */
+machine BomBig /* Abstract machine for the big-endian outcome of the UTF-16 and UTF-32 schemes. An initial U+FEFF, or no byte order mark and no higher-level protocol, selects big-endian. The phase constant is selected. The guard order=bigEndian names unicode:bigEndian. */
 
 sees UnicodeBomBig
 
 variables
-  phase /* pending, or big-endian after the mark is read. */
+  phase /* pending, or selected after the mark is read. */
 
 invariants
   @typing_phase phase∈Phase /* The phase is pending or the after-state. */
@@ -15,14 +15,16 @@ events
   end
 
   event distinguish /* Clause C11 requires this reading of the mark. The scheme stays distinct from the byte order. */
-  any scheme feffOrAbsent
+  any scheme order feffOrAbsent
   where
   @grd_phase phase=pending
   @grd_scheme scheme∈Unmarked
+  @grd_order order∈Endianness
+  @grd_big order=bigEndian
   @grd_mark_type feffOrAbsent∈BOOL
   @grd_mark feffOrAbsent=TRUE
   then
-  @act_phase phase ≔ bigEndian
+  @act_phase phase ≔ selected
   end
 
 end

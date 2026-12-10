@@ -1,9 +1,9 @@
-context UnicodeBomBig /* Carriers for the UTF-16 and UTF-32 schemes in section 3.10. Unmarked is unicode:UnmarkedEndianScheme. Endianness copies both byte orders and no other. Phase reuses bigEndian as the after-state. */
+context UnicodeBomBig /* Carriers for the UTF-16 and UTF-32 schemes in section 3.10. Unmarked is unicode:UnmarkedEndianScheme. Endianness copies both byte orders and no other. Phase is machine state. Its constants are not endianness individuals, because one constant cannot inhabit two carrier sets. */
 
 sets
   Unmarked /* unicode:utf16Scheme and unicode:utf32Scheme. No fixed-endian scheme is added. */
   Endianness /* unicode:bigEndian and unicode:littleEndian. No other byte order. */
-  Phase /* pending or bigEndian. bigEndian is the endianness individual, not a second class. */
+  Phase /* pending or selected. Neither constant is unicode:bigEndian. */
 
 constants
   utf16Scheme /* The UTF-16 encoding scheme. */
@@ -11,10 +11,11 @@ constants
   bigEndian /* Big-endian byte order. */
   littleEndian /* Little-endian byte order. Copied so the enumeration is complete. */
   pending /* The byte order has not been distinguished. */
+  selected /* The byte order named by the guard has been distinguished. */
 
 axioms
   @unmarked partition(Unmarked,{utf16Scheme},{utf32Scheme}) /* The two unmarked wide schemes, and no fixed-endian scheme. */
   @endian partition(Endianness,{bigEndian},{littleEndian}) /* Both byte orders, and no other. */
-  @phases partition(Phase,{pending},{bigEndian}) /* Before the mark is read, or big-endian afterwards. */
+  @phases partition(Phase,{pending},{selected}) /* The two phases are distinct and exhaust Phase. */
 
 end

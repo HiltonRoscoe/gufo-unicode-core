@@ -267,7 +267,7 @@ unicode:EventB-bom-big-phase a ebcov:EventBCoverage ;
     ebcov:status "context" ;
     ebcov:rodinComponent "UnicodeBomBig.buc" ;
     ebcov:rodinElement "Phase" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending bigEndian. bigEndian is the endianness individual used as the after-state. Phase is not a second endianness class."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending selected. selected is machine state. It is not unicode:bigEndian, because one constant cannot inhabit Endianness and Phase. The guard order=bigEndian names that individual."@en ;
     rdfs:label "bom-big phase"@en .
 
 unicode:EventB-bom-big-event a ebcov:EventBCoverage ;
@@ -278,10 +278,12 @@ unicode:EventB-bom-big-event a ebcov:EventBCoverage ;
     ebcov:rodinElement "distinguish" ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=bigEndian" ;
     ebcov:guard "feffOrAbsent∈BOOL" ;
     ebcov:guard "feffOrAbsent=TRUE" ;
-    ebcov:action "phase ≔ bigEndian" ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FEFF or no mark, after bigEndian. Section 3.10 says an initial byte sequence for U+FEFF marks big-endian order, and that the order is big-endian when no byte order mark and no higher-level protocol is present. The little-endian mark is a different after-state. Fixed-endian schemes keep a constant byte order and are not this event. Clause C11 is this guard, not a subject."@en ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FEFF or no mark, after bigEndian. Section 3.10 says an initial byte sequence for U+FEFF marks big-endian order, and that the order is big-endian when no byte order mark and no higher-level protocol is present. The guard order=bigEndian names that individual. The phase becomes selected, which is not a second endianness class. The little-endian mark is a different after-state. Fixed-endian schemes keep a constant byte order and are not this event. Clause C11 is this guard, not a subject."@en ;
     rdfs:label "big-endian byte order"@en .
 
 unicode:EventB-bom-big-flag-event a ebcov:EventBCoverage ;
@@ -293,11 +295,13 @@ unicode:EventB-bom-big-flag-event a ebcov:EventBCoverage ;
     ebcov:refines "distinguish" ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=bigEndian" ;
     ebcov:guard "feffOrAbsent∈BOOL" ;
     ebcov:guard "feffOrAbsent=TRUE" ;
-    ebcov:action "phase ≔ bigEndian" ;
+    ebcov:action "phase ≔ selected" ;
     ebcov:action "bigEndianFlag ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FEFF or no mark, after bigEndian. The concrete event sets bigEndianFlag as the phase becomes bigEndian."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FEFF or no mark, after bigEndian. The concrete event sets bigEndianFlag as the phase becomes selected."@en ;
     rdfs:label "big-endian byte order refinement"@en .
 
 unicode:EventB-bom-big-glue a ebcov:EventBCoverage ;
@@ -306,7 +310,7 @@ unicode:EventB-bom-big-glue a ebcov:EventBCoverage ;
     ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
     ebcov:rodinComponent "BomBig_flag.bum" ;
     ebcov:rodinElement "glue" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals bigEndian exactly when bigEndianFlag is true. The flag is machine state, not a second class."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals selected exactly when bigEndianFlag is true. The flag is machine state, not a second class."@en ;
     rdfs:label "big-endian byte order gluing invariant"@en .
 
 unicode:EventB-bom-big-flag a ebcov:EventBCoverage ;
@@ -314,7 +318,7 @@ unicode:EventB-bom-big-flag a ebcov:EventBCoverage ;
     ebcov:status "refinement" ;
     ebcov:rodinComponent "BomBig_flag.bum" ;
     ebcov:rodinElement "bigEndianFlag" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of bigEndian. The variable is not a gUFO class."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the big-endian selection. The variable is not a gUFO class."@en ;
     rdfs:label "big-endian byte order flag"@en .
 
 unicode:EventB-bom-little-unmarked a ebcov:EventBCoverage ;
@@ -340,7 +344,7 @@ unicode:EventB-bom-little-phase a ebcov:EventBCoverage ;
     ebcov:status "context" ;
     ebcov:rodinComponent "UnicodeBomLittle.buc" ;
     ebcov:rodinElement "Phase" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending littleEndian. littleEndian is the endianness individual used as the after-state."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending selected. selected is machine state. It is not unicode:littleEndian, because one constant cannot inhabit Endianness and Phase. The guard order=littleEndian names that individual."@en ;
     rdfs:label "bom-little phase"@en .
 
 unicode:EventB-bom-little-event a ebcov:EventBCoverage ;
@@ -351,10 +355,12 @@ unicode:EventB-bom-little-event a ebcov:EventBCoverage ;
     ebcov:rodinElement "distinguish" ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=littleEndian" ;
     ebcov:guard "fffe∈BOOL" ;
     ebcov:guard "fffe=TRUE" ;
-    ebcov:action "phase ≔ littleEndian" ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FFFE mark, after littleEndian. Section 3.10 says an initial byte-reversed U+FEFF marks little-endian order for the UTF-16 and UTF-32 schemes. That after-state is not the big-endian outcome and not the byte serialization itself."@en ;
+    ebcov:action "phase ≔ selected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FFFE mark, after littleEndian. Section 3.10 says an initial byte-reversed U+FEFF marks little-endian order for the UTF-16 and UTF-32 schemes. The guard order=littleEndian names that individual. The phase becomes selected. That after-state is not the big-endian outcome and not the byte serialization itself."@en ;
     rdfs:label "little-endian byte order"@en .
 
 unicode:EventB-bom-little-flag-event a ebcov:EventBCoverage ;
@@ -366,11 +372,13 @@ unicode:EventB-bom-little-flag-event a ebcov:EventBCoverage ;
     ebcov:refines "distinguish" ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "scheme∈Unmarked" ;
+    ebcov:guard "order∈Endianness" ;
+    ebcov:guard "order=littleEndian" ;
     ebcov:guard "fffe∈BOOL" ;
     ebcov:guard "fffe=TRUE" ;
-    ebcov:action "phase ≔ littleEndian" ;
+    ebcov:action "phase ≔ selected" ;
     ebcov:action "littleEndianFlag ≔ TRUE" ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FFFE mark, after littleEndian. The concrete event sets littleEndianFlag as the phase becomes littleEndian."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/unicode#Endianness; class: Transition; claim: FFFE mark, after littleEndian. The concrete event sets littleEndianFlag as the phase becomes selected."@en ;
     rdfs:label "little-endian byte order refinement"@en .
 
 unicode:EventB-bom-little-glue a ebcov:EventBCoverage ;
@@ -379,7 +387,7 @@ unicode:EventB-bom-little-glue a ebcov:EventBCoverage ;
     ebcov:subject <https://hiltonroscoe.com/ns/gufo/unicode#Endianness> ;
     ebcov:rodinComponent "BomLittle_flag.bum" ;
     ebcov:rodinElement "glue" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals littleEndian exactly when littleEndianFlag is true. The flag is machine state, not a second class."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals selected exactly when littleEndianFlag is true. The flag is machine state, not a second class."@en ;
     rdfs:label "little-endian byte order gluing invariant"@en .
 
 unicode:EventB-bom-little-flag a ebcov:EventBCoverage ;
@@ -387,7 +395,7 @@ unicode:EventB-bom-little-flag a ebcov:EventBCoverage ;
     ebcov:status "refinement" ;
     ebcov:rodinComponent "BomLittle_flag.bum" ;
     ebcov:rodinElement "littleEndianFlag" ;
-    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of littleEndian. The variable is not a gUFO class."@en ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the little-endian selection. The variable is not a gUFO class."@en ;
     rdfs:label "little-endian byte order flag"@en .
 
 unicode:EventB-scheme-preserve-scheme a ebcov:EventBCoverage ;
