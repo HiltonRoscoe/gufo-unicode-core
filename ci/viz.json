@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Core",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "character-model": "character-model.ttl"
+  }
+}

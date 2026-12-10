@@ -1,0 +1,1064 @@
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/unicode#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Core clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for chapters 2 and 3 of The Unicode Standard, Version 18.0.0. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Three opening leaves are added where the opening of a parent states a normative definition the extractor does not split out."@en .
+
+unicode:Clause-G78 a cov:Clause ;
+    cov:clauseNumber "G78" ;
+    cov:clauseTitle "General Structure" ;
+    cov:isLeaf false ;
+    cov:isNormative true .
+
+unicode:Clause-2-1-architectural-context a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "2.1 Architectural Context" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-1-1-basic-text-processes a cov:Clause ;
+    cov:clauseNumber "2.1.1" ;
+    cov:clauseTitle "2.1.1 Basic Text Processes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-1-architectural-context .
+
+unicode:Clause-G1564 a cov:Clause ;
+    cov:clauseNumber "2.1.2" ;
+    cov:clauseTitle "2.1.2 Text Elements, Characters, and Text Processes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-1-architectural-context .
+
+unicode:Clause-G286353 a cov:Clause ;
+    cov:clauseNumber "2.1.3" ;
+    cov:clauseTitle "2.1.3 Text Processes and Encoding" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-1-architectural-context .
+
+unicode:Clause-G22773 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "2.2 Unicode Design Principles" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G23892 a cov:Clause ;
+    cov:clauseNumber "2.2.1" ;
+    cov:clauseTitle "2.2.1 Universality" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-2-2-2-efficiency a cov:Clause ;
+    cov:clauseNumber "2.2.2" ;
+    cov:clauseTitle "2.2.2 Efficiency" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-2-2-3-characters-not-glyphs a cov:Clause ;
+    cov:clauseNumber "2.2.3" ;
+    cov:clauseTitle "2.2.3 Characters, Not Glyphs" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-G4315 a cov:Clause ;
+    cov:clauseNumber "2.2.4" ;
+    cov:clauseTitle "2.2.4 Semantics" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-2-2-5-plain-text a cov:Clause ;
+    cov:clauseNumber "2.2.5" ;
+    cov:clauseTitle "2.2.5 Plain Text" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-G1275 a cov:Clause ;
+    cov:clauseNumber "2.2.6" ;
+    cov:clauseTitle "2.2.6 Logical Order" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-G25372 a cov:Clause ;
+    cov:clauseNumber "2.2.7" ;
+    cov:clauseTitle "2.2.7 Unification" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-G24876 a cov:Clause ;
+    cov:clauseNumber "2.2.8" ;
+    cov:clauseTitle "2.2.8 Dynamic Composition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-G23849 a cov:Clause ;
+    cov:clauseNumber "2.2.9" ;
+    cov:clauseTitle "2.2.9 Stability" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-G285742 a cov:Clause ;
+    cov:clauseNumber "2.2.10" ;
+    cov:clauseTitle "2.2.10 Convertibility" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G22773 .
+
+unicode:Clause-2-3-compatibility-characters a cov:Clause ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "2.3 Compatibility Characters" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G284514 a cov:Clause ;
+    cov:clauseNumber "2.3.1" ;
+    cov:clauseTitle "2.3.1 Compatibility Variants" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-3-compatibility-characters .
+
+unicode:Clause-2-3-2-compatibility-decomposable-characters a cov:Clause ;
+    cov:clauseNumber "2.3.2" ;
+    cov:clauseTitle "2.3.2 Compatibility Decomposable Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-3-compatibility-characters .
+
+unicode:Clause-G284547 a cov:Clause ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "2.4 Code Points and Characters" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-4-opening a cov:Clause ;
+    cov:clauseNumber "2.4-opening" ;
+    cov:clauseTitle "2.4 opening: codespace, code point, abstract character, and encoded character" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G284547 .
+
+unicode:Clause-G14505 a cov:Clause ;
+    cov:clauseNumber "2.4.1" ;
+    cov:clauseTitle "2.4.1 Types of Code Points" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G284547 .
+
+unicode:Clause-G14534 a cov:Clause ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "2.5 Encoding Forms" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-5-opening a cov:Clause ;
+    cov:clauseNumber "2.5-opening" ;
+    cov:clauseTitle "2.5 opening: three encoding forms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G14534 .
+
+unicode:Clause-G12143 a cov:Clause ;
+    cov:clauseNumber "2.5.1" ;
+    cov:clauseTitle "2.5.1 UTF-32" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G14534 .
+
+unicode:Clause-G11149 a cov:Clause ;
+    cov:clauseNumber "2.5.2" ;
+    cov:clauseTitle "2.5.2 UTF-16" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G14534 .
+
+unicode:Clause-G12572 a cov:Clause ;
+    cov:clauseNumber "2.5.3" ;
+    cov:clauseTitle "2.5.3 UTF-8" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G14534 .
+
+unicode:Clause-G11201 a cov:Clause ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "2.6 Encoding Schemes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G18520 a cov:Clause ;
+    cov:clauseNumber "2.7" ;
+    cov:clauseTitle "2.7 Unicode Strings" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-8-unicode-allocation a cov:Clause ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "2.8 Unicode Allocation" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-8-1-planes a cov:Clause ;
+    cov:clauseNumber "2.8.1" ;
+    cov:clauseTitle "2.8.1 Planes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-8-unicode-allocation .
+
+unicode:Clause-G23319 a cov:Clause ;
+    cov:clauseNumber "2.8.2" ;
+    cov:clauseTitle "2.8.2 Allocation Areas and Blocks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-8-unicode-allocation .
+
+unicode:Clause-G291194 a cov:Clause ;
+    cov:clauseNumber "2.8.3" ;
+    cov:clauseTitle "2.8.3 Assignment of Code Points" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-8-unicode-allocation .
+
+unicode:Clause-2-9-details-of-allocation a cov:Clause ;
+    cov:clauseNumber "2.9" ;
+    cov:clauseTitle "2.9 Details of Allocation" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G286741 a cov:Clause ;
+    cov:clauseNumber "2.9.1" ;
+    cov:clauseTitle "2.9.1 Plane 0 (BMP)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-9-details-of-allocation .
+
+unicode:Clause-G16517 a cov:Clause ;
+    cov:clauseNumber "2.9.2" ;
+    cov:clauseTitle "2.9.2 Plane 1 (SMP)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-9-details-of-allocation .
+
+unicode:Clause-G285593 a cov:Clause ;
+    cov:clauseNumber "2.9.3" ;
+    cov:clauseTitle "2.9.3 Plane 2 (SIP)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-9-details-of-allocation .
+
+unicode:Clause-2-9-4-plane-3-tip a cov:Clause ;
+    cov:clauseNumber "2.9.4" ;
+    cov:clauseTitle "2.9.4 Plane 3 (TIP)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-9-details-of-allocation .
+
+unicode:Clause-2-9-5-other-planes a cov:Clause ;
+    cov:clauseNumber "2.9.5" ;
+    cov:clauseTitle "2.9.5 Other Planes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-9-details-of-allocation .
+
+unicode:Clause-2-10-writing-direction a cov:Clause ;
+    cov:clauseNumber "2.10" ;
+    cov:clauseTitle "2.10 Writing Direction" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G24455 a cov:Clause ;
+    cov:clauseNumber "2.11" ;
+    cov:clauseTitle "2.11 Combining Characters" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G23043 a cov:Clause ;
+    cov:clauseNumber "2.11.1" ;
+    cov:clauseTitle "2.11.1 Sequence of Base Characters and Combining Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G24455 .
+
+unicode:Clause-G25637 a cov:Clause ;
+    cov:clauseNumber "2.11.2" ;
+    cov:clauseTitle "2.11.2 Multiple Combining Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G24455 .
+
+unicode:Clause-G290429 a cov:Clause ;
+    cov:clauseNumber "2.11.3" ;
+    cov:clauseTitle "2.11.3 Ligated Multiple Base Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G24455 .
+
+unicode:Clause-G4439 a cov:Clause ;
+    cov:clauseNumber "2.11.4" ;
+    cov:clauseTitle "2.11.4 Exhibiting Nonspacing Marks in Isolation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G24455 .
+
+unicode:Clause-2-11-5-characters-and-grapheme-clusters a cov:Clause ;
+    cov:clauseNumber "2.11.5" ;
+    cov:clauseTitle "2.11.5 “Characters” and Grapheme Clusters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G24455 .
+
+unicode:Clause-2-12-equivalent-sequences a cov:Clause ;
+    cov:clauseNumber "2.12" ;
+    cov:clauseTitle "2.12 Equivalent Sequences" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-G287432 a cov:Clause ;
+    cov:clauseNumber "2.12.1" ;
+    cov:clauseTitle "2.12.1 Normalization" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-12-equivalent-sequences .
+
+unicode:Clause-G26768 a cov:Clause ;
+    cov:clauseNumber "2.12.2" ;
+    cov:clauseTitle "2.12.2 Decompositions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-12-equivalent-sequences .
+
+unicode:Clause-G24159 a cov:Clause ;
+    cov:clauseNumber "2.12.3" ;
+    cov:clauseTitle "2.12.3 Non-decomposition of Certain Diacritics" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-12-equivalent-sequences .
+
+unicode:Clause-G27994 a cov:Clause ;
+    cov:clauseNumber "2.13" ;
+    cov:clauseTitle "2.13 Special Characters" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-13-1-special-noncharacter-code-points a cov:Clause ;
+    cov:clauseNumber "2.13.1" ;
+    cov:clauseTitle "2.13.1 Special Noncharacter Code Points" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G27994 .
+
+unicode:Clause-2-13-2-byte-order-mark-bom a cov:Clause ;
+    cov:clauseNumber "2.13.2" ;
+    cov:clauseTitle "2.13.2 Byte Order Mark (BOM)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G27994 .
+
+unicode:Clause-G21207 a cov:Clause ;
+    cov:clauseNumber "2.13.3" ;
+    cov:clauseTitle "2.13.3 Layout and Format Control Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G27994 .
+
+unicode:Clause-2-13-4-the-replacement-character a cov:Clause ;
+    cov:clauseNumber "2.13.4" ;
+    cov:clauseTitle "2.13.4 The Replacement Character" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G27994 .
+
+unicode:Clause-2-13-5-control-codes a cov:Clause ;
+    cov:clauseNumber "2.13.5" ;
+    cov:clauseTitle "2.13.5 Control Codes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G27994 .
+
+unicode:Clause-2-14-conforming-to-the-unicode-standard a cov:Clause ;
+    cov:clauseNumber "2.14" ;
+    cov:clauseTitle "2.14 Conforming to the Unicode Standard" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G78 .
+
+unicode:Clause-2-14-1-characteristics-of-conformant-implementations a cov:Clause ;
+    cov:clauseNumber "2.14.1" ;
+    cov:clauseTitle "2.14.1 Characteristics of Conformant Implementations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-14-conforming-to-the-unicode-standard .
+
+unicode:Clause-2-14-2-unacceptable-behavior a cov:Clause ;
+    cov:clauseNumber "2.14.2" ;
+    cov:clauseTitle "2.14.2 Unacceptable Behavior" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-14-conforming-to-the-unicode-standard .
+
+unicode:Clause-2-14-3-acceptable-behavior a cov:Clause ;
+    cov:clauseNumber "2.14.3" ;
+    cov:clauseTitle "2.14.3 Acceptable Behavior" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-14-conforming-to-the-unicode-standard .
+
+unicode:Clause-2-14-4-supported-subsets a cov:Clause ;
+    cov:clauseNumber "2.14.4" ;
+    cov:clauseTitle "2.14.4 Supported Subsets" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-2-14-conforming-to-the-unicode-standard .
+
+unicode:Clause-G769 a cov:Clause ;
+    cov:clauseNumber "G769" ;
+    cov:clauseTitle "Conformance" ;
+    cov:isLeaf false ;
+    cov:isNormative true .
+
+unicode:Clause-3-1-versions-of-the-unicode-standard a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "3.1 Versions of the Unicode Standard" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-3-1-1-stability a cov:Clause ;
+    cov:clauseNumber "3.1.1" ;
+    cov:clauseTitle "3.1.1 Stability" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-3-1-2-version-numbering a cov:Clause ;
+    cov:clauseNumber "3.1.2" ;
+    cov:clauseTitle "3.1.2 Version Numbering" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-G63430 a cov:Clause ;
+    cov:clauseNumber "3.1.3" ;
+    cov:clauseTitle "3.1.3 Errata and Corrigenda" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-G34326 a cov:Clause ;
+    cov:clauseNumber "3.1.4" ;
+    cov:clauseTitle "3.1.4 References to the Unicode Standard" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-G63843 a cov:Clause ;
+    cov:clauseNumber "3.1.5" ;
+    cov:clauseTitle "3.1.5 Precision in Version Citation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-3-1-6-references-to-unicode-character-properties a cov:Clause ;
+    cov:clauseNumber "3.1.6" ;
+    cov:clauseTitle "3.1.6 References to Unicode Character Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-G29934 a cov:Clause ;
+    cov:clauseNumber "3.1.7" ;
+    cov:clauseTitle "3.1.7 References to Unicode Algorithms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-1-versions-of-the-unicode-standard .
+
+unicode:Clause-G35251 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "3.2 Conformance Requirements" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-3-2-1-code-points-unassigned-to-abstract-characters a cov:Clause ;
+    cov:clauseNumber "3.2.1" ;
+    cov:clauseTitle "3.2.1 Code Points Unassigned to Abstract Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G22676 a cov:Clause ;
+    cov:clauseNumber "3.2.2" ;
+    cov:clauseTitle "3.2.2 Interpretation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G6000 a cov:Clause ;
+    cov:clauseNumber "3.2.3" ;
+    cov:clauseTitle "3.2.3 Modification" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G54352 a cov:Clause ;
+    cov:clauseNumber "3.2.4" ;
+    cov:clauseTitle "3.2.4 Character Encoding Forms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G29771 a cov:Clause ;
+    cov:clauseNumber "3.2.5" ;
+    cov:clauseTitle "3.2.5 Character Encoding Schemes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G23695 a cov:Clause ;
+    cov:clauseNumber "3.2.6" ;
+    cov:clauseTitle "3.2.6 Bidirectional Text" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G31417 a cov:Clause ;
+    cov:clauseNumber "3.2.7" ;
+    cov:clauseTitle "3.2.7 Normalization Forms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G33522 a cov:Clause ;
+    cov:clauseNumber "3.2.8" ;
+    cov:clauseTitle "3.2.8 Normative References" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G29492 a cov:Clause ;
+    cov:clauseNumber "3.2.9" ;
+    cov:clauseTitle "3.2.9 Unicode Algorithms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G41420 a cov:Clause ;
+    cov:clauseNumber "3.2.10" ;
+    cov:clauseTitle "3.2.10 Default Casing Algorithms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-G39269 a cov:Clause ;
+    cov:clauseNumber "3.2.11" ;
+    cov:clauseTitle "3.2.11 Unicode Standard Annexes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G35251 .
+
+unicode:Clause-3-3-semantics a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "3.3 Semantics" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-3-3-1-definitions a cov:Clause ;
+    cov:clauseNumber "3.3.1" ;
+    cov:clauseTitle "3.3.1 Definitions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-3-semantics .
+
+unicode:Clause-3-3-2-character-identity-and-semantics a cov:Clause ;
+    cov:clauseNumber "3.3.2" ;
+    cov:clauseTitle "3.3.2 Character Identity and Semantics" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-3-3-semantics .
+
+unicode:Clause-G43853 a cov:Clause ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "3.4 Characters and Encoding" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G56178 a cov:Clause ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "3.5 Properties" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-3-5-1-types-of-properties a cov:Clause ;
+    cov:clauseNumber "3.5.1" ;
+    cov:clauseTitle "3.5.1 Types of Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G41978 a cov:Clause ;
+    cov:clauseNumber "3.5.2" ;
+    cov:clauseTitle "3.5.2 Property Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G41996 a cov:Clause ;
+    cov:clauseNumber "3.5.3" ;
+    cov:clauseTitle "3.5.3 Default Property Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G82615 a cov:Clause ;
+    cov:clauseNumber "3.5.4" ;
+    cov:clauseTitle "3.5.4 Classification of Properties by Their Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G48965 a cov:Clause ;
+    cov:clauseNumber "3.5.5" ;
+    cov:clauseTitle "3.5.5 Property Status" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G37411 a cov:Clause ;
+    cov:clauseNumber "3.5.6" ;
+    cov:clauseTitle "3.5.6 Context Dependence" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G41545 a cov:Clause ;
+    cov:clauseNumber "3.5.7" ;
+    cov:clauseTitle "3.5.7 Stability of Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G43291 a cov:Clause ;
+    cov:clauseNumber "3.5.8" ;
+    cov:clauseTitle "3.5.8 Simple and Derived Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G30174 a cov:Clause ;
+    cov:clauseNumber "3.5.9" ;
+    cov:clauseTitle "3.5.9 Property Aliases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G30201 a cov:Clause ;
+    cov:clauseNumber "3.5.10" ;
+    cov:clauseTitle "3.5.10 Private Use" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G56178 .
+
+unicode:Clause-G33324 a cov:Clause ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "3.6 Combination" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-3-6-1-combining-character-sequences a cov:Clause ;
+    cov:clauseNumber "3.6.1" ;
+    cov:clauseTitle "3.6.1 Combining Character Sequences" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G33324 .
+
+unicode:Clause-G9641 a cov:Clause ;
+    cov:clauseNumber "3.6.2" ;
+    cov:clauseTitle "3.6.2 Variation Sequences" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G33324 .
+
+unicode:Clause-G52452 a cov:Clause ;
+    cov:clauseNumber "3.6.3" ;
+    cov:clauseTitle "3.6.3 Grapheme Clusters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G33324 .
+
+unicode:Clause-G47579 a cov:Clause ;
+    cov:clauseNumber "3.6.4" ;
+    cov:clauseTitle "3.6.4 Application of Combining Marks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G33324 .
+
+unicode:Clause-G50153 a cov:Clause ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "3.7 Decomposition" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G742 a cov:Clause ;
+    cov:clauseNumber "3.7.1" ;
+    cov:clauseTitle "3.7.1 Compatibility Decomposition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G50153 .
+
+unicode:Clause-G753 a cov:Clause ;
+    cov:clauseNumber "3.7.2" ;
+    cov:clauseTitle "3.7.2 Canonical Decomposition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G50153 .
+
+unicode:Clause-G31582 a cov:Clause ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "3.8 Surrogates" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G1732 a cov:Clause ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "3.9 Unicode Encoding Forms" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-3-9-opening a cov:Clause ;
+    cov:clauseNumber "3.9-opening" ;
+    cov:clauseTitle "3.9 opening: scalar value and code unit" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-G27142 a cov:Clause ;
+    cov:clauseNumber "3.9.1" ;
+    cov:clauseTitle "3.9.1 UTF-32" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-G26272 a cov:Clause ;
+    cov:clauseNumber "3.9.2" ;
+    cov:clauseTitle "3.9.2 UTF-16" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-G27792 a cov:Clause ;
+    cov:clauseNumber "3.9.3" ;
+    cov:clauseTitle "3.9.3 UTF-8" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-G27506 a cov:Clause ;
+    cov:clauseNumber "3.9.4" ;
+    cov:clauseTitle "3.9.4 Encoding Form Conversion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-G33240 a cov:Clause ;
+    cov:clauseNumber "3.9.5" ;
+    cov:clauseTitle "3.9.5 Constraints on Conversion Processes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-3-9-6-u-fffd-substitution-of-maximal-subparts a cov:Clause ;
+    cov:clauseNumber "3.9.6" ;
+    cov:clauseTitle "3.9.6 U+FFFD Substitution of Maximal Subparts" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G1732 .
+
+unicode:Clause-G68202 a cov:Clause ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "3.10 Unicode Encoding Schemes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G36145 a cov:Clause ;
+    cov:clauseNumber "3.11" ;
+    cov:clauseTitle "3.11 Normalization Forms" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G50419 a cov:Clause ;
+    cov:clauseNumber "3.11.1" ;
+    cov:clauseTitle "3.11.1 Normalization Stability" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-3-11-2-combining-classes a cov:Clause ;
+    cov:clauseNumber "3.11.2" ;
+    cov:clauseTitle "3.11.2 Combining Classes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-G62779 a cov:Clause ;
+    cov:clauseNumber "3.11.3" ;
+    cov:clauseTitle "3.11.3 Specification of Unicode Normalization Forms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-3-11-4-starters a cov:Clause ;
+    cov:clauseNumber "3.11.4" ;
+    cov:clauseTitle "3.11.4 Starters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-G61760 a cov:Clause ;
+    cov:clauseNumber "3.11.5" ;
+    cov:clauseTitle "3.11.5 Canonical Ordering Algorithm" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-G50827 a cov:Clause ;
+    cov:clauseNumber "3.11.6" ;
+    cov:clauseTitle "3.11.6 Canonical Composition Algorithm" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-G49620 a cov:Clause ;
+    cov:clauseNumber "3.11.7" ;
+    cov:clauseTitle "3.11.7 Definition of Normalization Forms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G36145 .
+
+unicode:Clause-G49626 a cov:Clause ;
+    cov:clauseNumber "3.12" ;
+    cov:clauseTitle "3.12 Conjoining Jamo Behavior" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G24417 a cov:Clause ;
+    cov:clauseNumber "3.12.1" ;
+    cov:clauseTitle "3.12.1 Definitions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G49626 .
+
+unicode:Clause-G55989 a cov:Clause ;
+    cov:clauseNumber "3.12.2" ;
+    cov:clauseTitle "3.12.2 Hangul Syllable Decomposition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G49626 .
+
+unicode:Clause-G59413 a cov:Clause ;
+    cov:clauseNumber "3.12.3" ;
+    cov:clauseTitle "3.12.3 Hangul Syllable Composition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G49626 .
+
+unicode:Clause-G59455 a cov:Clause ;
+    cov:clauseNumber "3.12.4" ;
+    cov:clauseTitle "3.12.4 Hangul Syllable Name Generation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G49626 .
+
+unicode:Clause-G59484 a cov:Clause ;
+    cov:clauseNumber "3.12.5" ;
+    cov:clauseTitle "3.12.5 Sample Code for Hangul Algorithms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G49626 .
+
+unicode:Clause-G57901 a cov:Clause ;
+    cov:clauseNumber "3.13" ;
+    cov:clauseTitle "3.13 Default Case Algorithms" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:parentClause unicode:Clause-G769 .
+
+unicode:Clause-G47128 a cov:Clause ;
+    cov:clauseNumber "3.13.1" ;
+    cov:clauseTitle "3.13.1 Definitions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G57901 .
+
+unicode:Clause-G54277 a cov:Clause ;
+    cov:clauseNumber "3.13.2" ;
+    cov:clauseTitle "3.13.2 Default Case Conversion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G57901 .
+
+unicode:Clause-G52130 a cov:Clause ;
+    cov:clauseNumber "3.13.3" ;
+    cov:clauseTitle "3.13.3 Default Case Folding" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G57901 .
+
+unicode:Clause-G53295 a cov:Clause ;
+    cov:clauseNumber "3.13.4" ;
+    cov:clauseTitle "3.13.4 Default Case Detection" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G57901 .
+
+unicode:Clause-G54133 a cov:Clause ;
+    cov:clauseNumber "3.13.5" ;
+    cov:clauseTitle "3.13.5 Default Caseless Matching" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:parentClause unicode:Clause-G57901 .

@@ -1,0 +1,1124 @@
+@prefix unicode: <https://hiltonroscoe.com/ns/gufo/unicode#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/unicode#character-model-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/unicode#character-model> ;
+    dc:title "gUFO-Unicode Core character model examples"@en ;
+    rdfs:comment "Examples that make the competency questions non-vacuous, the closed enumerations, and the 66 noncharacters. Not a character repertoire."@en .
+
+unicode:NoncharacterCodePoint owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf (
+        unicode:uFDD0
+        unicode:uFDD1
+        unicode:uFDD2
+        unicode:uFDD3
+        unicode:uFDD4
+        unicode:uFDD5
+        unicode:uFDD6
+        unicode:uFDD7
+        unicode:uFDD8
+        unicode:uFDD9
+        unicode:uFDDA
+        unicode:uFDDB
+        unicode:uFDDC
+        unicode:uFDDD
+        unicode:uFDDE
+        unicode:uFDDF
+        unicode:uFDE0
+        unicode:uFDE1
+        unicode:uFDE2
+        unicode:uFDE3
+        unicode:uFDE4
+        unicode:uFDE5
+        unicode:uFDE6
+        unicode:uFDE7
+        unicode:uFDE8
+        unicode:uFDE9
+        unicode:uFDEA
+        unicode:uFDEB
+        unicode:uFDEC
+        unicode:uFDED
+        unicode:uFDEE
+        unicode:uFDEF
+        unicode:uFFFE
+        unicode:uFFFF
+        unicode:u1FFFE
+        unicode:u1FFFF
+        unicode:u2FFFE
+        unicode:u2FFFF
+        unicode:u3FFFE
+        unicode:u3FFFF
+        unicode:u4FFFE
+        unicode:u4FFFF
+        unicode:u5FFFE
+        unicode:u5FFFF
+        unicode:u6FFFE
+        unicode:u6FFFF
+        unicode:u7FFFE
+        unicode:u7FFFF
+        unicode:u8FFFE
+        unicode:u8FFFF
+        unicode:u9FFFE
+        unicode:u9FFFF
+        unicode:uAFFFE
+        unicode:uAFFFF
+        unicode:uBFFFE
+        unicode:uBFFFF
+        unicode:uCFFFE
+        unicode:uCFFFF
+        unicode:uDFFFE
+        unicode:uDFFFF
+        unicode:uEFFFE
+        unicode:uEFFFF
+        unicode:uFFFFE
+        unicode:uFFFFF
+        unicode:u10FFFE
+        unicode:u10FFFF
+    )
+] .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        unicode:uFDD0
+        unicode:uFDD1
+        unicode:uFDD2
+        unicode:uFDD3
+        unicode:uFDD4
+        unicode:uFDD5
+        unicode:uFDD6
+        unicode:uFDD7
+        unicode:uFDD8
+        unicode:uFDD9
+        unicode:uFDDA
+        unicode:uFDDB
+        unicode:uFDDC
+        unicode:uFDDD
+        unicode:uFDDE
+        unicode:uFDDF
+        unicode:uFDE0
+        unicode:uFDE1
+        unicode:uFDE2
+        unicode:uFDE3
+        unicode:uFDE4
+        unicode:uFDE5
+        unicode:uFDE6
+        unicode:uFDE7
+        unicode:uFDE8
+        unicode:uFDE9
+        unicode:uFDEA
+        unicode:uFDEB
+        unicode:uFDEC
+        unicode:uFDED
+        unicode:uFDEE
+        unicode:uFDEF
+        unicode:uFFFE
+        unicode:uFFFF
+        unicode:u1FFFE
+        unicode:u1FFFF
+        unicode:u2FFFE
+        unicode:u2FFFF
+        unicode:u3FFFE
+        unicode:u3FFFF
+        unicode:u4FFFE
+        unicode:u4FFFF
+        unicode:u5FFFE
+        unicode:u5FFFF
+        unicode:u6FFFE
+        unicode:u6FFFF
+        unicode:u7FFFE
+        unicode:u7FFFF
+        unicode:u8FFFE
+        unicode:u8FFFF
+        unicode:u9FFFE
+        unicode:u9FFFF
+        unicode:uAFFFE
+        unicode:uAFFFF
+        unicode:uBFFFE
+        unicode:uBFFFF
+        unicode:uCFFFE
+        unicode:uCFFFF
+        unicode:uDFFFE
+        unicode:uDFFFF
+        unicode:uEFFFE
+        unicode:uEFFFF
+        unicode:uFFFFE
+        unicode:uFFFFF
+        unicode:u10FFFE
+        unicode:u10FFFF
+    ) .
+
+unicode:uFDD0 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD0"@en ;
+    unicode:codePointValue "64976"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD1 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD1"@en ;
+    unicode:codePointValue "64977"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD2 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD2"@en ;
+    unicode:codePointValue "64978"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD3 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD3"@en ;
+    unicode:codePointValue "64979"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD4 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD4"@en ;
+    unicode:codePointValue "64980"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD5 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD5"@en ;
+    unicode:codePointValue "64981"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD6 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD6"@en ;
+    unicode:codePointValue "64982"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD7 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD7"@en ;
+    unicode:codePointValue "64983"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD8 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD8"@en ;
+    unicode:codePointValue "64984"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDD9 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDD9"@en ;
+    unicode:codePointValue "64985"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDDA a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDDA"@en ;
+    unicode:codePointValue "64986"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDDB a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDDB"@en ;
+    unicode:codePointValue "64987"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDDC a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDDC"@en ;
+    unicode:codePointValue "64988"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDDD a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDDD"@en ;
+    unicode:codePointValue "64989"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDDE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDDE"@en ;
+    unicode:codePointValue "64990"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDDF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDDF"@en ;
+    unicode:codePointValue "64991"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE0 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE0"@en ;
+    unicode:codePointValue "64992"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE1 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE1"@en ;
+    unicode:codePointValue "64993"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE2 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE2"@en ;
+    unicode:codePointValue "64994"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE3 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE3"@en ;
+    unicode:codePointValue "64995"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE4 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE4"@en ;
+    unicode:codePointValue "64996"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE5 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE5"@en ;
+    unicode:codePointValue "64997"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE6 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE6"@en ;
+    unicode:codePointValue "64998"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE7 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE7"@en ;
+    unicode:codePointValue "64999"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE8 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE8"@en ;
+    unicode:codePointValue "65000"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDE9 a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDE9"@en ;
+    unicode:codePointValue "65001"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDEA a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDEA"@en ;
+    unicode:codePointValue "65002"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDEB a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDEB"@en ;
+    unicode:codePointValue "65003"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDEC a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDEC"@en ;
+    unicode:codePointValue "65004"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDED a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDED"@en ;
+    unicode:codePointValue "65005"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDEE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDEE"@en ;
+    unicode:codePointValue "65006"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFDEF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FDEF"@en ;
+    unicode:codePointValue "65007"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FFFE"@en ;
+    unicode:codePointValue "65534"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FFFF"@en ;
+    unicode:codePointValue "65535"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:u1FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+1FFFE"@en ;
+    unicode:codePointValue "131070"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane1 .
+
+unicode:u1FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+1FFFF"@en ;
+    unicode:codePointValue "131071"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane1 .
+
+unicode:u2FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+2FFFE"@en ;
+    unicode:codePointValue "196606"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane2 .
+
+unicode:u2FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+2FFFF"@en ;
+    unicode:codePointValue "196607"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane2 .
+
+unicode:u3FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+3FFFE"@en ;
+    unicode:codePointValue "262142"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane3 .
+
+unicode:u3FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+3FFFF"@en ;
+    unicode:codePointValue "262143"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane3 .
+
+unicode:u4FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+4FFFE"@en ;
+    unicode:codePointValue "327678"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane4 .
+
+unicode:u4FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+4FFFF"@en ;
+    unicode:codePointValue "327679"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane4 .
+
+unicode:u5FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+5FFFE"@en ;
+    unicode:codePointValue "393214"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane5 .
+
+unicode:u5FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+5FFFF"@en ;
+    unicode:codePointValue "393215"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane5 .
+
+unicode:u6FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+6FFFE"@en ;
+    unicode:codePointValue "458750"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane6 .
+
+unicode:u6FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+6FFFF"@en ;
+    unicode:codePointValue "458751"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane6 .
+
+unicode:u7FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+7FFFE"@en ;
+    unicode:codePointValue "524286"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane7 .
+
+unicode:u7FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+7FFFF"@en ;
+    unicode:codePointValue "524287"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane7 .
+
+unicode:u8FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+8FFFE"@en ;
+    unicode:codePointValue "589822"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane8 .
+
+unicode:u8FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+8FFFF"@en ;
+    unicode:codePointValue "589823"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane8 .
+
+unicode:u9FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+9FFFE"@en ;
+    unicode:codePointValue "655358"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane9 .
+
+unicode:u9FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+9FFFF"@en ;
+    unicode:codePointValue "655359"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane9 .
+
+unicode:uAFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+AFFFE"@en ;
+    unicode:codePointValue "720894"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane10 .
+
+unicode:uAFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+AFFFF"@en ;
+    unicode:codePointValue "720895"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane10 .
+
+unicode:uBFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+BFFFE"@en ;
+    unicode:codePointValue "786430"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane11 .
+
+unicode:uBFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+BFFFF"@en ;
+    unicode:codePointValue "786431"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane11 .
+
+unicode:uCFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+CFFFE"@en ;
+    unicode:codePointValue "851966"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane12 .
+
+unicode:uCFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+CFFFF"@en ;
+    unicode:codePointValue "851967"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane12 .
+
+unicode:uDFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+DFFFE"@en ;
+    unicode:codePointValue "917502"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane13 .
+
+unicode:uDFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+DFFFF"@en ;
+    unicode:codePointValue "917503"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane13 .
+
+unicode:uEFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+EFFFE"@en ;
+    unicode:codePointValue "983038"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane14 .
+
+unicode:uEFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+EFFFF"@en ;
+    unicode:codePointValue "983039"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane14 .
+
+unicode:uFFFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FFFFE"@en ;
+    unicode:codePointValue "1048574"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane15 .
+
+unicode:uFFFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FFFFF"@en ;
+    unicode:codePointValue "1048575"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane15 .
+
+unicode:u10FFFE a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+10FFFE"@en ;
+    unicode:codePointValue "1114110"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane16 .
+
+unicode:u10FFFF a unicode:NoncharacterCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+10FFFF"@en ;
+    unicode:codePointValue "1114111"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane16 .
+
+unicode:latinSmallLetterA a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "LATIN SMALL LETTER A"@en ;
+    rdfs:comment "The abstract character encoded at U+0061. The example is not a glyph."@en .
+
+unicode:u0061 a unicode:GraphicCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+0061"@en ;
+    rdfs:comment "The graphic code point of LATIN SMALL LETTER A. It is a scalar value."@en ;
+    unicode:codePointValue "97"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encoded0061 a unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+0061 LATIN SMALL LETTER A"@en ;
+    rdfs:comment "The encoded character that associates the abstract character with U+0061."@en ;
+    unicode:encodes unicode:latinSmallLetterA ;
+    unicode:assignedCodePoint unicode:u0061 .
+
+unicode:softHyphen a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "SOFT HYPHEN"@en ;
+    rdfs:comment "The abstract character encoded at U+00AD."@en .
+
+unicode:u00AD a unicode:FormatCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+00AD"@en ;
+    rdfs:comment "A format code point."@en ;
+    unicode:codePointValue "173"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encoded00AD a unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+00AD SOFT HYPHEN"@en ;
+    rdfs:comment "The encoded character for U+00AD."@en ;
+    unicode:encodes unicode:softHyphen ;
+    unicode:assignedCodePoint unicode:u00AD .
+
+unicode:combiningAcute a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "COMBINING ACUTE ACCENT"@en ;
+    rdfs:comment "The abstract character encoded at U+0301."@en .
+
+unicode:u0301 a unicode:GraphicCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+0301"@en ;
+    rdfs:comment "The graphic code point of COMBINING ACUTE ACCENT."@en ;
+    unicode:codePointValue "769"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encoded0301 a unicode:CombiningCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+0301 COMBINING ACUTE ACCENT"@en ;
+    rdfs:comment "A combining character."@en ;
+    unicode:encodes unicode:combiningAcute ;
+    unicode:assignedCodePoint unicode:u0301 .
+
+unicode:exampleCombiningSequence a unicode:CombiningCharacterSequence , gufo:AbstractIndividual ;
+    rdfs:label "U+0061 U+0301"@en ;
+    rdfs:comment "A base followed by one combining mark. The order is the order of the two roles, which OWL 2 DL does not order further."@en ;
+    unicode:hasBase unicode:encoded0061 ;
+    unicode:hasCombiningCharacter unicode:encoded0301 .
+
+unicode:variationSelector1 a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "VARIATION SELECTOR-1"@en ;
+    rdfs:comment "The abstract character encoded at U+FE00. The example does not claim a standardized variation sequence."@en .
+
+unicode:uFE00 a unicode:GraphicCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FE00"@en ;
+    rdfs:comment "A variation selector code point. Selector membership in general is the character database."@en ;
+    unicode:codePointValue "65024"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encodedFE00 a unicode:VariationSelector , gufo:AbstractIndividual ;
+    rdfs:label "U+FE00 VARIATION SELECTOR-1"@en ;
+    rdfs:comment "One variation selector, used so the sequence shape is non-vacuous."@en ;
+    unicode:encodes unicode:variationSelector1 ;
+    unicode:assignedCodePoint unicode:uFE00 .
+
+unicode:exampleVariationSequence a unicode:VariationSequence , gufo:AbstractIndividual ;
+    rdfs:label "example variation sequence"@en ;
+    rdfs:comment "A variation base followed by a variation selector. This pair is a shape example. It is not a claim that the pair is in StandardizedVariants.txt."@en ;
+    unicode:hasVariationBase unicode:encoded0061 ;
+    unicode:hasVariationSelector unicode:encodedFE00 .
+
+unicode:nullCharacter a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "NULL"@en ;
+    rdfs:comment "The abstract character encoded at U+0000."@en .
+
+unicode:u0000 a unicode:ControlCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+0000"@en ;
+    rdfs:comment "A control code point in U+0000..U+001F."@en ;
+    unicode:codePointValue "0"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encoded0000 a unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+0000"@en ;
+    rdfs:comment "The encoded character for NULL."@en ;
+    unicode:encodes unicode:nullCharacter ;
+    unicode:assignedCodePoint unicode:u0000 .
+
+unicode:u007F a unicode:ControlCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+007F"@en ;
+    rdfs:comment "A control code point, the first of U+007F..U+009F."@en ;
+    unicode:codePointValue "127"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:privateUseAbstract a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "private-use character at U+E000"@en ;
+    rdfs:comment "An abstract character assigned in the private-use area by private agreement."@en .
+
+unicode:uE000 a unicode:PrivateUseCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+E000"@en ;
+    rdfs:comment "The first private-use code point in the BMP."@en ;
+    unicode:codePointValue "57344"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encodedE000 a unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+E000"@en ;
+    rdfs:comment "An encoded private-use character."@en ;
+    unicode:encodes unicode:privateUseAbstract ;
+    unicode:assignedCodePoint unicode:uE000 .
+
+unicode:uD800 a unicode:HighSurrogateCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+D800"@en ;
+    rdfs:comment "A high-surrogate code point. It is not an encoded character and not a scalar value."@en ;
+    unicode:codePointValue "55296"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:uDC00 a unicode:LowSurrogateCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+DC00"@en ;
+    rdfs:comment "A low-surrogate code point. It is not an encoded character and not a scalar value."@en ;
+    unicode:codePointValue "56320"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:u40000 a unicode:ReservedCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+40000"@en ;
+    rdfs:comment "A code point on plane 4. Planes 4 through 13 have no characters assigned in this version."@en ;
+    unicode:codePointValue "262144"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane4 .
+
+unicode:replacementCharacter a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "REPLACEMENT CHARACTER"@en ;
+    rdfs:comment "The abstract character encoded at U+FFFD."@en .
+
+unicode:uFFFD a unicode:GraphicCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FFFD"@en ;
+    rdfs:comment "The replacement character. It may mark an ill-formed subsequence. It is not a noncharacter."@en ;
+    unicode:codePointValue "65533"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encodedFFFD a unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+FFFD REPLACEMENT CHARACTER"@en ;
+    rdfs:comment "The encoded replacement character."@en ;
+    unicode:encodes unicode:replacementCharacter ;
+    unicode:assignedCodePoint unicode:uFFFD .
+
+unicode:zeroWidthNoBreakSpace a unicode:AbstractCharacter , gufo:AbstractIndividual ;
+    rdfs:label "ZERO WIDTH NO-BREAK SPACE"@en ;
+    rdfs:comment "The abstract character encoded at U+FEFF. In the UTF-16 and UTF-32 schemes an initial U+FEFF is a byte order mark and is not this character as content."@en .
+
+unicode:uFEFF a unicode:FormatCodePoint , gufo:AbstractIndividual ;
+    rdfs:label "U+FEFF"@en ;
+    rdfs:comment "The code point of ZERO WIDTH NO-BREAK SPACE. It is also the code point used as a byte order mark."@en ;
+    unicode:codePointValue "65279"^^xsd:integer ;
+    unicode:belongsToPlane unicode:plane0 .
+
+unicode:encodedFEFF a unicode:EncodedCharacter , gufo:AbstractIndividual ;
+    rdfs:label "U+FEFF ZERO WIDTH NO-BREAK SPACE"@en ;
+    rdfs:comment "The encoded character for U+FEFF."@en ;
+    unicode:encodes unicode:zeroWidthNoBreakSpace ;
+    unicode:assignedCodePoint unicode:uFEFF .
+
+unicode:exampleIllFormed a unicode:IllFormedSequence , gufo:Situation ;
+    rdfs:label "example ill-formed sequence"@en ;
+    rdfs:comment "An error condition. The byte or code-unit scan that detects it is not a class axiom."@en .
+
+unicode:plane0 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Basic Multilingual Plane"@en ;
+    rdfs:comment "Plane 0, the BMP."@en ;
+    unicode:planeNumber "0"^^xsd:integer .
+
+unicode:plane1 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Supplementary Multilingual Plane"@en ;
+    rdfs:comment "Plane 1, the SMP."@en ;
+    unicode:planeNumber "1"^^xsd:integer .
+
+unicode:plane2 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Supplementary Ideographic Plane"@en ;
+    rdfs:comment "Plane 2, the SIP."@en ;
+    unicode:planeNumber "2"^^xsd:integer .
+
+unicode:plane3 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Tertiary Ideographic Plane"@en ;
+    rdfs:comment "Plane 3, the TIP."@en ;
+    unicode:planeNumber "3"^^xsd:integer .
+
+unicode:plane4 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 4"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "4"^^xsd:integer .
+
+unicode:plane5 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 5"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "5"^^xsd:integer .
+
+unicode:plane6 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 6"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "6"^^xsd:integer .
+
+unicode:plane7 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 7"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "7"^^xsd:integer .
+
+unicode:plane8 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 8"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "8"^^xsd:integer .
+
+unicode:plane9 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 9"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "9"^^xsd:integer .
+
+unicode:plane10 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 10"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "10"^^xsd:integer .
+
+unicode:plane11 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 11"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "11"^^xsd:integer .
+
+unicode:plane12 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 12"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "12"^^xsd:integer .
+
+unicode:plane13 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Plane 13"@en ;
+    rdfs:comment "A reserved plane. No characters are assigned on it in this version. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "13"^^xsd:integer .
+
+unicode:plane14 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Supplementary Special-purpose Plane"@en ;
+    rdfs:comment "Plane 14, the SSP, the spillover area for format controls."@en ;
+    unicode:planeNumber "14"^^xsd:integer .
+
+unicode:plane15 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Private Use Plane 15"@en ;
+    rdfs:comment "Plane 15 is allocated for private use. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "15"^^xsd:integer .
+
+unicode:plane16 a unicode:Plane , gufo:AbstractIndividual ;
+    rdfs:label "Private Use Plane 16"@en ;
+    rdfs:comment "Plane 16 is allocated for private use. Its last two code points are noncharacters."@en ;
+    unicode:planeNumber "16"^^xsd:integer .
+
+unicode:utf8Form a unicode:EncodingForm , gufo:AbstractIndividual ;
+    rdfs:label "UTF-8"@en ;
+    rdfs:comment "The 8-bit encoding form."@en ;
+    unicode:codeUnitBits "8"^^xsd:integer .
+
+unicode:utf16Form a unicode:EncodingForm , gufo:AbstractIndividual ;
+    rdfs:label "UTF-16"@en ;
+    rdfs:comment "The 16-bit encoding form."@en ;
+    unicode:codeUnitBits "16"^^xsd:integer .
+
+unicode:utf32Form a unicode:EncodingForm , gufo:AbstractIndividual ;
+    rdfs:label "UTF-32"@en ;
+    rdfs:comment "The 32-bit encoding form."@en ;
+    unicode:codeUnitBits "32"^^xsd:integer .
+
+unicode:bigEndian a unicode:Endianness , gufo:AbstractIndividual ;
+    rdfs:label "big-endian"@en ;
+    rdfs:comment "The most significant byte comes first."@en .
+
+unicode:littleEndian a unicode:Endianness , gufo:AbstractIndividual ;
+    rdfs:label "little-endian"@en ;
+    rdfs:comment "The least significant byte comes first."@en .
+
+unicode:utf8Scheme a unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-8 encoding scheme"@en ;
+    rdfs:comment "The byte order is the code-unit order. An initial EF BB BF is not required and does not decide conformance."@en ;
+    unicode:serializes unicode:utf8Form .
+
+unicode:utf16beScheme a unicode:FixedEndianScheme , unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-16BE"@en ;
+    rdfs:comment "UTF-16 in big-endian order. An initial U+FEFF is content."@en ;
+    unicode:serializes unicode:utf16Form ;
+    unicode:fixedByteOrder unicode:bigEndian ;
+    unicode:initialUFEFFIsContent true .
+
+unicode:utf16leScheme a unicode:FixedEndianScheme , unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-16LE"@en ;
+    rdfs:comment "UTF-16 in little-endian order. An initial U+FEFF is content."@en ;
+    unicode:serializes unicode:utf16Form ;
+    unicode:fixedByteOrder unicode:littleEndian ;
+    unicode:initialUFEFFIsContent true .
+
+unicode:utf16Scheme a unicode:UnmarkedEndianScheme , unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-16 encoding scheme"@en ;
+    rdfs:comment "A byte order mark selects the order and is not content. Otherwise the order is big-endian unless a higher-level protocol says otherwise."@en ;
+    unicode:serializes unicode:utf16Form ;
+    unicode:defaultByteOrder unicode:bigEndian ;
+    unicode:initialUFEFFIsContent false .
+
+unicode:utf32beScheme a unicode:FixedEndianScheme , unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-32BE"@en ;
+    rdfs:comment "UTF-32 in big-endian order. An initial U+FEFF is content."@en ;
+    unicode:serializes unicode:utf32Form ;
+    unicode:fixedByteOrder unicode:bigEndian ;
+    unicode:initialUFEFFIsContent true .
+
+unicode:utf32leScheme a unicode:FixedEndianScheme , unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-32LE"@en ;
+    rdfs:comment "UTF-32 in little-endian order. An initial U+FEFF is content."@en ;
+    unicode:serializes unicode:utf32Form ;
+    unicode:fixedByteOrder unicode:littleEndian ;
+    unicode:initialUFEFFIsContent true .
+
+unicode:utf32Scheme a unicode:UnmarkedEndianScheme , unicode:EncodingScheme , gufo:AbstractIndividual ;
+    rdfs:label "UTF-32 encoding scheme"@en ;
+    rdfs:comment "A byte order mark selects the order and is not content. Otherwise the order is big-endian unless a higher-level protocol says otherwise."@en ;
+    unicode:serializes unicode:utf32Form ;
+    unicode:defaultByteOrder unicode:bigEndian ;
+    unicode:initialUFEFFIsContent false .
+
+unicode:nfd a unicode:NormalizationForm , gufo:AbstractIndividual ;
+    rdfs:label "NFD"@en ;
+    rdfs:comment "Canonical decomposition."@en .
+
+unicode:nfc a unicode:NormalizationForm , gufo:AbstractIndividual ;
+    rdfs:label "NFC"@en ;
+    rdfs:comment "Canonical decomposition followed by canonical composition."@en .
+
+unicode:nfkd a unicode:NormalizationForm , gufo:AbstractIndividual ;
+    rdfs:label "NFKD"@en ;
+    rdfs:comment "Compatibility decomposition."@en .
+
+unicode:nfkc a unicode:NormalizationForm , gufo:AbstractIndividual ;
+    rdfs:label "NFKC"@en ;
+    rdfs:comment "Compatibility decomposition followed by canonical composition."@en .
+
+unicode:canonicalDecomposition a unicode:DecompositionKind , gufo:AbstractIndividual ;
+    rdfs:label "canonical decomposition"@en ;
+    rdfs:comment "The canonical decomposition mapping kind. The pairs are the character database."@en .
+
+unicode:compatibilityDecomposition a unicode:DecompositionKind , gufo:AbstractIndividual ;
+    rdfs:label "compatibility decomposition"@en ;
+    rdfs:comment "The compatibility decomposition mapping kind. The pairs are the character database."@en .
+
+unicode:normativeStatus a unicode:PropertyStatus , gufo:AbstractIndividual ;
+    rdfs:label "normative"@en ;
+    rdfs:comment "A normative property status."@en .
+
+unicode:informativeStatus a unicode:PropertyStatus , gufo:AbstractIndividual ;
+    rdfs:label "informative"@en ;
+    rdfs:comment "An informative property status."@en .
+
+unicode:contributoryStatus a unicode:PropertyStatus , gufo:AbstractIndividual ;
+    rdfs:label "contributory"@en ;
+    rdfs:comment "A contributory property status."@en .
+
+unicode:provisionalStatus a unicode:PropertyStatus , gufo:AbstractIndividual ;
+    rdfs:label "provisional"@en ;
+    rdfs:comment "A provisional property status."@en .
+
+unicode:uppercaseProperty a unicode:OverridableProperty , gufo:AbstractIndividual ;
+    rdfs:label "Uppercase"@en ;
+    rdfs:comment "A normative property the standard gives as an example of an overridable property. This is not a catalog of properties."@en ;
+    unicode:hasStatus unicode:normativeStatus .
+
+unicode:canonicalDecompositionProperty a unicode:CharacterProperty , gufo:AbstractIndividual ;
+    rdfs:label "Canonical_Decomposition"@en ;
+    rdfs:comment "A normative property the standard gives as an example that is not overridable. The decomposition pairs are the character database."@en ;
+    unicode:hasStatus unicode:normativeStatus .
+
+unicode:uppercaseProperty owl:differentFrom unicode:canonicalDecompositionProperty .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        unicode:normativeStatus unicode:informativeStatus
+        unicode:contributoryStatus unicode:provisionalStatus
+    ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( unicode:nfd unicode:nfc unicode:nfkd unicode:nfkc ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( unicode:utf8Form unicode:utf16Form unicode:utf32Form ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( unicode:bigEndian unicode:littleEndian ) .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        unicode:utf8Scheme
+        unicode:utf16beScheme unicode:utf16leScheme unicode:utf16Scheme
+        unicode:utf32beScheme unicode:utf32leScheme unicode:utf32Scheme
+    ) .
+
+unicode:universality a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Universality"@en ;
+    rdfs:comment "The repertoire aims to cover modern and historic text."@en .
+
+unicode:efficiency a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Efficiency"@en ;
+    rdfs:comment "The encoding is meant to be processed efficiently."@en .
+
+unicode:charactersNotGlyphs a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Characters, not glyphs"@en ;
+    rdfs:comment "The standard encodes characters, not glyph images."@en .
+
+unicode:semanticsPrinciple a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Semantics"@en ;
+    rdfs:comment "Characters have defined semantics."@en .
+
+unicode:plainText a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Plain text"@en ;
+    rdfs:comment "Plain text is the stored sequence of character codes."@en .
+
+unicode:logicalOrder a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Logical order"@en ;
+    rdfs:comment "The stored order is the logical order, not a visual order."@en .
+
+unicode:unification a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Unification"@en ;
+    rdfs:comment "Characters that are the same abstract character are unified."@en .
+
+unicode:dynamicComposition a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Dynamic composition"@en ;
+    rdfs:comment "Combining marks compose text dynamically."@en .
+
+unicode:stability a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Stability"@en ;
+    rdfs:comment "Assignments stay stable once published."@en .
+
+unicode:convertibility a unicode:DesignPrinciple , gufo:AbstractIndividual ;
+    rdfs:label "Convertibility"@en ;
+    rdfs:comment "Text can be converted with other standards."@en .
+
+unicode:c1 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C1"@en ;
+    rdfs:comment "A surrogate code point is not interpreted as an abstract character."@en .
+
+unicode:c2 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C2"@en ;
+    rdfs:comment "A noncharacter code point is not interpreted as an abstract character."@en .
+
+unicode:c3 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C3"@en ;
+    rdfs:comment "An unassigned code point is not interpreted as an abstract character."@en .
+
+unicode:c4 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C4"@en ;
+    rdfs:comment "An interpreted coded character sequence follows the character semantics of this standard."@en .
+
+unicode:c5 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C5"@en ;
+    rdfs:comment "An implementation is not required to interpret every coded character sequence."@en .
+
+unicode:c6 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C6"@en ;
+    rdfs:comment "Canonical-equivalent sequences are not given distinct interpretations."@en .
+
+unicode:c7 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C7"@en ;
+    rdfs:comment "A sequence whose interpretation is kept may change only by canonical-equivalent replacement."@en .
+
+unicode:c8 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C8"@en ;
+    rdfs:comment "A code unit sequence in an encoding form is interpreted as the corresponding code point sequence."@en .
+
+unicode:c9 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C9"@en ;
+    rdfs:comment "A generated encoding-form sequence is not ill-formed."@en .
+
+unicode:c10 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C10"@en ;
+    rdfs:comment "An ill-formed code unit sequence is an error and is not interpreted as characters."@en .
+
+unicode:c11 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C11"@en ;
+    rdfs:comment "A byte sequence in an encoding scheme follows that scheme's byte order and byte order mark."@en .
+
+unicode:c12 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C12"@en ;
+    rdfs:comment "Supported right-to-left text is ordered as the bidirectional algorithm requires. The algorithm is UAX #9 and is not restated."@en .
+
+unicode:c13 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C13"@en ;
+    rdfs:comment "Text produced in a normalization form follows section 3.11."@en .
+
+unicode:c14 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C14"@en ;
+    rdfs:comment "A test for a normalization form follows section 3.11."@en .
+
+unicode:c15 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C15"@en ;
+    rdfs:comment "A claimed normalization transform meets the UAX #15 conformance test."@en .
+
+unicode:c16 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C16"@en ;
+    rdfs:comment "Normative references to the standard, property aliases, and algorithms use the formats in section 3.1."@en .
+
+unicode:c17 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C17"@en ;
+    rdfs:comment "A higher-level protocol does not make a normative reference to a provisional property."@en .
+
+unicode:c18 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C18"@en ;
+    rdfs:comment "A claimed Unicode algorithm conforms to its specification, including tailoring the specification permits."@en .
+
+unicode:c19 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C19"@en ;
+    rdfs:comment "Tailoring that the specification limits or forbids is disclosed when it is applied."@en .
+
+unicode:c20 a unicode:ConformanceClause , gufo:AbstractIndividual ;
+    rdfs:label "C20"@en ;
+    rdfs:comment "Default case conversion, detection, and caseless matching follow section 3.13."@en .
+
+unicode:characterModel a unicode:CharacterModel , gufo:AbstractIndividual ;
+    rdfs:label "Unicode core character model"@en ;
+    rdfs:comment "The formal language defined by chapters 2 and 3 of Version 18.0.0."@en .
+
+unicode:unicodeStandard a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "The pinned publication. Chapters 2 and 3 are the character model in this ontology. No corrigendum after this version is pinned."@en ;
+    markup:defines unicode:characterModel ;
+    unicode:synchronizedWith unicode:isoIec10646 .
+
+unicode:uax9 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #9: Unicode Bidirectional Algorithm"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax9 .
+
+unicode:uax11 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #11: East Asian Width"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax11 .
+
+unicode:uax14 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #14: Unicode Line Breaking Algorithm"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax14 .
+
+unicode:uax15 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #15: Unicode Normalization Forms"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax15 .
+
+unicode:uax24 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #24: Unicode Script Property"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax24 .
+
+unicode:uax29 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #29: Unicode Text Segmentation"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax29 .
+
+unicode:uax31 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #31: Unicode Identifier and Pattern Syntax"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax31 .
+
+unicode:uax34 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #34: Unicode Named Character Sequences"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax34 .
+
+unicode:uax38 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #38: Unicode Han Database (Unihan)"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax38 .
+
+unicode:uax41 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #41: Common References for Unicode Standard Annexes"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax41 .
+
+unicode:uax42 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #42: Unicode Character Database in XML"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax42 .
+
+unicode:uax44 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #44: Unicode Character Database"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax44 .
+
+unicode:uax45 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #45: U-Source Ideographs"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax45 .
+
+unicode:uax50 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #50: Unicode Vertical Text Layout"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax50 .
+
+unicode:uax53 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #53: Unicode Arabic Mark Rendering"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax53 .
+
+unicode:uax57 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #57: Unicode Egyptian Hieroglyph Database (Unikemet)"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax57 .
+
+unicode:uax60 a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "UAX #60: Data for East Asian Scripts"@en ;
+    rdfs:comment "Part of Version 18.0 by section 3.2.11. Cited, not imported."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:uax60 .
+
+unicode:unicodeCharacterDatabase a markup:NormativePublication , markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database for Version 18.0.0"@en ;
+    rdfs:comment "Property assignments, blocks, and repertoire tables for this version. Cited, not imported. gufo-uax44 has no ontology."@en .
+
+unicode:unicodeStandard unicode:incorporates unicode:unicodeCharacterDatabase .
+
+unicode:isoIec10646 a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    rdfs:comment "The standard with which Version 18.0.0 is synchronized. This pin names no dated edition. The individual is not an amendment and not an import."@en .
+
